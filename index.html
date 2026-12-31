@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SkyHobby — FPV Drones, Parts &amp; RC Gear</title>
-<meta name="description" content="SkyHobby is a one-stop shop for FPV drones, motors, frames, electronics, cameras and RC accessories.">
+<title>SkyHobby — FPV Drones, Brushless Motors &amp; RC Servos</title>
+<meta name="description" content="SkyHobby supplies FPV racing drones, brushless motors and RC servos for FPV builds. Browse ready-to-fly quads, replacement motors and high-torque servos.">
 <style>
   :root{
-    --bg:#0d1117; --panel:#161b22; --panel-2:#1c2330; --line:#2d333b;
-    --text:#e6edf3; --muted:#9aa7b4; --accent:#38bdf8; --accent-2:#f97316;
-    --radius:14px; --maxw:1180px;
+    --bg:#f5f6f8; --card:#ffffff; --line:#e6e8ec; --text:#111820; --muted:#6b7280;
+    --accent:#0071e3; --accent-dark:#005bb5; --radius:18px; --maxw:1200px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -19,122 +18,136 @@
   }
   a{color:inherit;text-decoration:none}
   img,svg{display:block;max-width:100%}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
 
-  /* ===== Header ===== */
-  header{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.5px}
-  .logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#2563eb);display:grid;place-items:center}
-  .logo span b{color:var(--accent)}
+  /* Contact strip */
+  .contact-strip{background:#111820;color:#e6edf3;font-size:13.5px}
+  .contact-strip .wrap{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:9px 22px}
+  .contact-strip a:hover{color:var(--accent)}
+  .contact-strip b{color:#fff}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:.3px}
+  .logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#2563eb);display:grid;place-items:center}
+  .logo b{color:var(--accent)}
   .menu{display:flex;gap:26px;font-size:15px;color:var(--muted)}
   .menu a:hover{color:var(--text)}
-  .nav-cta{display:flex;align-items:center;gap:14px}
-  .btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.15s}
-  .btn-primary{background:var(--accent);color:#06202e}
-  .btn-primary:hover{filter:brightness(1.1)}
-  .btn-ghost{border-color:var(--line);color:var(--text)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.15s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:#fff}
   .burger{display:none;background:none;border:0;color:var(--text);cursor:pointer}
 
-  /* ===== Hero ===== */
-  .hero{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 70% -10%,#1e3a52 0%,var(--bg) 60%)}
-  .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:64px 20px}
+  /* Hero */
+  .hero{padding:64px 0 30px;text-align:center}
   .eyebrow{display:inline-block;color:var(--accent);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
-  .hero h1{font-size:44px;line-height:1.15;font-weight:800;margin-bottom:18px}
-  .hero h1 em{font-style:normal;color:var(--accent)}
-  .hero p{color:var(--muted);font-size:17px;max-width:480px;margin-bottom:26px}
-  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-art{display:grid;place-items:center}
-  .hero-art svg{width:100%;max-width:420px;filter:drop-shadow(0 20px 40px rgba(56,189,248,.18))}
-  .promo-strip{border-top:1px solid var(--line);background:var(--panel)}
-  .promo-strip .wrap{display:flex;justify-content:center;gap:10px;padding:13px 20px;color:var(--muted);font-size:14px}
-  .promo-strip b{color:var(--accent-2)}
+  .hero h1{font-size:42px;line-height:1.15;font-weight:800;letter-spacing:-.5px}
+  .hero p{color:var(--muted);font-size:17px;max-width:560px;margin:16px auto 26px}
+  .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
-  /* ===== Sections ===== */
-  section{padding:56px 0}
-  .sec-head{text-align:center;max-width:620px;margin:0 auto 36px}
-  .sec-head h2{font-size:30px;font-weight:800;margin-bottom:10px}
-  .sec-head p{color:var(--muted)}
+  /* Sections */
+  section.cat{padding:40px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:10px 0 22px}
+  .sec-head h2{font-size:28px;font-weight:800;letter-spacing:-.3px}
+  .sec-head p{color:var(--muted);font-size:15px}
+  .count{color:var(--accent);font-weight:700}
 
-  /* ===== Categories ===== */
-  .cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-  .cat-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 16px;text-align:center;transition:.15s}
-  .cat-card:hover{border-color:var(--accent);transform:translateY(-3px)}
-  .cat-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:12px;background:var(--panel-2);display:grid;place-items:center;color:var(--accent)}
-  .cat-card h3{font-size:15px;font-weight:600}
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.15s;cursor:pointer;display:flex;flex-direction:column}
+  .card:hover{border-color:#c9d2dc;box-shadow:0 10px 26px rgba(17,24,32,.08);transform:translateY(-2px)}
+  .card-img{aspect-ratio:1/1;display:grid;place-items:center;background:#fff;border-bottom:1px solid var(--line)}
+  .card-img img{width:82%;height:82%;object-fit:contain}
+  .card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card-cat{font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)}
+  .card-body h3{font-size:16px;font-weight:600;line-height:1.35}
+  .card-spec{color:var(--muted);font-size:13px;flex:1}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+  .price{font-weight:700;font-size:16px}
+  .price small{color:var(--muted);font-weight:500;font-size:12px}
+  .card-cta{font-size:13.5px;font-weight:600;color:var(--accent)}
 
-  /* ===== Products ===== */
-  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  .prod-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.15s}
-  .prod-card:hover{border-color:var(--accent)}
-  .prod-img{aspect-ratio:1/1;display:grid;place-items:center;background:radial-gradient(120% 120% at 50% 20%,#222c3d,#12161d);border-bottom:1px solid var(--line)}
-  .prod-img svg{width:50%;color:#7c8ea3;opacity:.95}
-  .prod-body{padding:16px}
-  .prod-body h3{font-size:15px;font-weight:600;margin-bottom:6px}
-  .prod-body .price{color:var(--muted);font-size:14px}
-  .badge{display:inline-block;font-size:11px;font-weight:700;color:#06202e;background:var(--accent);border-radius:6px;padding:2px 8px;margin-bottom:8px}
-
-  /* ===== Why us ===== */
-  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  .why-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
-  .why-card .cat-icon{margin:0 0 14px}
+  /* Why / CTA */
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:20px 0}
+  .why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
   .why-card h3{font-size:17px;margin-bottom:8px}
   .why-card p{color:var(--muted);font-size:14px}
-
-  /* ===== Custom CTA ===== */
-  .cta{background:linear-gradient(135deg,#16283a,#10151d);border:1px solid var(--line);border-radius:20px;padding:44px 30px;text-align:center}
+  .cta{background:linear-gradient(135deg,#16283a,#10151d);border-radius:22px;padding:46px 30px;text-align:center;color:#fff;margin:30px 0}
   .cta h2{font-size:28px;margin-bottom:12px}
-  .cta p{color:var(--muted);max-width:560px;margin:0 auto 22px}
+  .cta p{color:#c7d2dc;max-width:560px;margin:0 auto 22px}
 
-  /* ===== Footer ===== */
-  footer{border-top:1px solid var(--line);background:var(--panel);margin-top:40px}
+  /* Footer */
+  footer{border-top:1px solid var(--line);background:#fff;margin-top:40px}
   .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:44px 0 30px}
-  .foot-grid h4{font-size:14px;margin-bottom:14px;color:var(--text)}
+  .foot-grid h4{font-size:14px;margin-bottom:14px}
   .foot-grid ul{list-style:none;display:grid;gap:10px;color:var(--muted);font-size:14px}
-  .foot-grid a:hover{color:var(--text)}
   .foot-brand p{color:var(--muted);font-size:14px;margin-top:12px;max-width:280px}
   .foot-bottom{border-top:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;flex-wrap:wrap}
 
-  /* ===== Responsive ===== */
+  /* Modal */
+  .modal-mask{position:fixed;inset:0;background:rgba(17,24,32,.55);display:none;place-items:center;z-index:100;padding:22px}
+  .modal-mask.open{display:grid}
+  .modal{background:#fff;border-radius:22px;max-width:880px;width:100%;max-height:88vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr}
+  .modal-img{background:#fff;display:grid;place-items:center;padding:26px;overflow:hidden}
+  .modal-img img{max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain}
+  .modal-body{padding:28px 28px 28px 0;display:flex;flex-direction:column;gap:14px}
+  .modal-body .inner{padding-right:28px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+  .modal-body h3{font-size:22px;line-height:1.3}
+  .modal-spec{color:var(--muted);font-size:14px;display:grid;gap:6px}
+  .variant-table{display:grid;gap:8px}
+  .variant-row{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
+  .variant-row .v-price{font-weight:700}
+  .modal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .modal-close{position:absolute;top:16px;right:18px;background:#f0f2f5;border:0;border-radius:10px;width:34px;height:34px;cursor:pointer;font-size:16px;color:var(--text)}
+  .modal-wrap{position:relative;max-width:880px;width:100%}
+
   @media (max-width:960px){
-    .cat-grid{grid-template-columns:repeat(3,1fr)}
-    .prod-grid,.why-grid{grid-template-columns:repeat(2,1fr)}
-    .hero-inner{grid-template-columns:1fr;padding-top:36px}
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .why{grid-template-columns:1fr}
+    .hero h1{font-size:32px}
     .foot-grid{grid-template-columns:repeat(2,1fr)}
+    .modal{grid-template-columns:1fr}
   }
   @media (max-width:640px){
-    .menu{display:none;position:absolute;top:64px;left:0;right:0;background:var(--panel);flex-direction:column;padding:18px 20px;border-bottom:1px solid var(--line)}
+    .menu{display:none;position:absolute;top:62px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 20px;border-bottom:1px solid var(--line)}
     .menu.open{display:flex}
     .burger{display:block}
-    .cat-grid{grid-template-columns:repeat(2,1fr)}
-    .prod-grid,.why-grid{grid-template-columns:1fr}
-    .hero h1{font-size:32px}
+    .grid{grid-template-columns:repeat(2,1fr)}
     .foot-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
 
+<div class="contact-strip">
+  <div class="wrap">
+    <span>WhatsApp: <b><a href="https://wa.me/8615732660330" target="_blank" rel="noopener">+86 157 3266 0330</a></b></span>
+    <span>Email: <b><a href="mailto:505316892@qq.com">505316892@qq.com</a></b></span>
+    <span>Wholesale &amp; bulk orders welcome</span>
+  </div>
+</div>
+
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="SkyHobby home">
+    <a class="logo" href="#top">
       <span class="logo-mark">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06202e" stroke-width="2" stroke-linecap="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
           <circle cx="12" cy="12" r="2.2"/><path d="M12 9.5 5 4M12 9.5 19 4M12 14.5 5 20M12 14.5 19 20"/><circle cx="5" cy="4" r="1.6"/><circle cx="19" cy="4" r="1.6"/><circle cx="5" cy="20" r="1.6"/><circle cx="19" cy="20" r="1.6"/>
         </svg>
       </span>
       <span>Sky<b>Hobby</b></span>
     </a>
     <nav class="menu" id="menu">
-      <a href="#categories">Drones</a>
-      <a href="#categories">Parts</a>
-      <a href="#categories">Electronics</a>
-      <a href="#featured">Best Sellers</a>
+      <a href="#drones">FPV Drones</a>
+      <a href="#motors">Motors</a>
+      <a href="#servos">Servos</a>
       <a href="#custom">Custom Build</a>
-      <a href="#footer">Support</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-ghost" href="#footer">Cart (0)</a>
+      <a class="btn btn-primary" href="#drones">Shop Now</a>
       <button class="burger" id="burger" aria-label="Menu">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -143,185 +156,377 @@
 </header>
 
 <main id="top">
-
-  <!-- Hero -->
   <section class="hero">
-    <div class="wrap hero-inner">
-      <div>
-        <span class="eyebrow">FPV · RC · Ready to Fly</span>
-        <h1>FPV Drones, Parts &amp; Gear for Your <em>Next Flight</em></h1>
-        <p>One cart for complete builds, motors, frames, flight controllers, cameras, transmitters and accessories — picked, tested and ready to ship.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#featured">Shop FPV</a>
-          <a class="btn btn-ghost" href="#custom">Build Your Own</a>
-        </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 320 320" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round">
-          <circle cx="160" cy="160" r="10"/><path d="M160 150 70 70M160 150 250 70M160 170 70 250M160 170 250 250"/>
-          <circle cx="70" cy="70" r="30"/><circle cx="250" cy="70" r="30"/><circle cx="70" cy="250" r="30"/><circle cx="250" cy="250" r="30"/>
-          <path d="M55 70h30M70 55v30M235 70h30M250 55v30M55 250h30M70 235v30M235 250h30M250 235v30"/>
-        </svg>
+    <div class="wrap">
+      <span class="eyebrow">FPV · RC · Ready to Build</span>
+      <h1>FPV Drones, Motors &amp; Servos for Your Next Build</h1>
+      <p>Complete FPV quads, replacement brushless motors and high-torque RC servos — sourced and ready to ship for racing, freestyle and fixed-wing setups.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#drones">Browse Products</a>
+        <a class="btn btn-ghost" href="#custom">Request a Quote</a>
       </div>
     </div>
   </section>
 
-  <div class="promo-strip">
-    <div class="wrap"><span><b>New arrivals</b> landing this season — frames, stacks and micro quads for every flying style.</span></div>
-  </div>
-
-  <!-- Categories -->
-  <section id="categories">
+  <section class="cat" id="drones">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Browse FPV Categories</h2>
-        <p>Everything you need to build, race, freestyle and tune your rig.</p>
+        <div><h2>FPV Drones</h2><p>Ready-to-fly and PNP FPV quads across micro, 2.5", 3", 3.5" and 5" sizes.</p></div>
+        <span class="count" id="count-drone"></span>
       </div>
-      <div class="cat-grid" id="catGrid"></div>
+      <div class="grid" id="grid-drone"></div>
     </div>
   </section>
 
-  <!-- Featured -->
-  <section id="featured">
+  <section class="cat" id="motors">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Featured Products</h2>
-        <p>Core builds and popular components. Pricing and full specs are added per item.</p>
+        <div><h2>Brushless Motors</h2><p>Outrunner brushless motors for micro quads through long-range and fixed-wing.</p></div>
+        <span class="count" id="count-motor"></span>
       </div>
-      <div class="prod-grid" id="prodGrid"></div>
+      <div class="grid" id="grid-motor"></div>
     </div>
   </section>
 
-  <!-- Why us -->
-  <section>
+  <section class="cat" id="servos">
     <div class="wrap">
-      <div class="why-grid">
-        <div class="why-card">
-          <div class="cat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18l-2 12H5L3 7z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></div>
-          <h3>One Cart, Whole Build</h3>
-          <p>Drones, motors, frames, electronics and accessories sourced in one place to keep your build compatible.</p>
-        </div>
-        <div class="why-card">
-          <div class="cat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 7v6c0 4 3.4 6.5 8 8 4.6-1.5 8-4 8-8V7l-8-4z"/></svg></div>
-          <h3>Quality Checked</h3>
-          <p>Items are reviewed for fit and reliability before listing, so parts arrive ready to work together.</p>
-        </div>
-        <div class="why-card">
-          <div class="cat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg></div>
-          <h3>Expert Support</h3>
-          <p>Setup help, firmware questions and compatibility advice are available before and after purchase.</p>
-        </div>
-        <div class="why-card">
-          <div class="cat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
-          <h3>Custom Assembly</h3>
-          <p>Tell us your flying style and budget — we assemble, wire, tune and test a build around your setup.</p>
-        </div>
+      <div class="sec-head">
+        <div><h2>RC Servos</h2><p>Digital and brushless servos from 15KG to 70KG, 180° / 270° / 360° options.</p></div>
+        <span class="count" id="count-servo"></span>
       </div>
+      <div class="grid" id="grid-servo"></div>
     </div>
   </section>
 
-  <!-- Custom CTA -->
-  <section id="custom">
-    <div class="wrap">
-      <div class="cta">
-        <h2>Your FPV, Built Your Way</h2>
-        <p>Choose your frame, power system, flight controller and radio. Our team assembles, configures and test-flies the drone before shipment.</p>
-        <a class="btn btn-primary" href="#footer">Start a Custom Build</a>
-      </div>
+  <section class="wrap">
+    <div class="why">
+      <div class="why-card"><h3>Whole Build, One Cart</h3><p>Drones, motors and servos picked to work together, so you can complete a FPV or RC setup in one order.</p></div>
+      <div class="why-card"><h3>Bulk &amp; Wholesale</h3><p>Motors and servos are listed at quantity-friendly pricing. Contact us for large-volume and tiered quotes.</p></div>
+      <div class="why-card"><h3>Setup Support</h3><p>Compatibility, KV choice and servo torque advice are available before and after your order.</p></div>
     </div>
   </section>
 
+  <section class="wrap" id="custom">
+    <div class="cta">
+      <h2>Need a Custom Build or Bulk Quote?</h2>
+      <p>Tell us your airframe, battery and flying style — we assemble, wire, tune and test the setup, or quote motors and servos by quantity.</p>
+      <a class="btn btn-primary" href="https://wa.me/8615732660330?text=Hi%20SkyHobby%2C%20I%27d%20like%20a%20custom%20build%20or%20bulk%20quote." target="_blank" rel="noopener">Start an Inquiry</a>
+    </div>
+  </section>
 </main>
 
-<footer id="footer">
+<footer>
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <a class="logo" href="#top"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06202e" stroke-width="2"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.5 5 4M12 9.5 19 4M12 14.5 5 20M12 14.5 19 20"/></svg></span><span>Sky<b>Hobby</b></span></a>
-      <p>FPV drones, RC parts and hobby gear for beginners and pilots who want reliable, ready-to-fly equipment.</p>
+      <a class="logo" href="#top"><span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.5 5 4M12 9.5 19 4M12 14.5 5 20M12 14.5 19 20"/></svg></span><span>Sky<b>Hobby</b></span></a>
+      <p>FPV drones, brushless motors and RC servos for pilots who want reliable, ready-to-build equipment.</p>
     </div>
     <div>
       <h4>Shop</h4>
       <ul>
-        <li><a href="#categories">RTF Drones</a></li>
-        <li><a href="#categories">Motors</a></li>
-        <li><a href="#categories">Frames</a></li>
-        <li><a href="#categories">Electronics</a></li>
+        <li><a href="#drones">FPV Drones</a></li>
+        <li><a href="#motors">Brushless Motors</a></li>
+        <li><a href="#servos">RC Servos</a></li>
       </ul>
     </div>
     <div>
       <h4>Company</h4>
       <ul>
-        <li><a href="#footer">About Us</a></li>
-        <li><a href="#footer">Wholesale</a></li>
-        <li><a href="#footer">FAQ</a></li>
-        <li><a href="#footer">Order Tracking</a></li>
+        <li><a href="#custom">Wholesale</a></li>
+        <li><a href="#custom">Custom Build</a></li>
+        <li><a href="#custom">Bulk Quote</a></li>
       </ul>
     </div>
     <div>
       <h4>Support</h4>
       <ul>
-        <li><a href="#footer">Contact</a></li>
-        <li><a href="#footer">Shipping</a></li>
-        <li><a href="#footer">Warranty</a></li>
-        <li><a href="#footer">Returns</a></li>
+        <li><a href="https://wa.me/8615732660330" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="mailto:505316892@qq.com">Email</a></li>
+        <li><a href="#custom">Order Inquiry</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap foot-bottom">
     <span>© <span id="year"></span> SkyHobby. All rights reserved.</span>
-    <span>Placeholder demo store — content and branding to be finalized.</span>
+    <span>Prices are in USD; contact us for stock and lead time.</span>
   </div>
 </footer>
 
+<!-- Product modal -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal-wrap">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="modal" id="modalBox"></div>
+  </div>
+</div>
+
 <script>
-  // Category data
-  const categories = [
-    {name:"RTF Drones", icon:'<circle cx="12" cy="12" r="2.2"/><path d="M12 9.5 5 4M12 9.5 19 4M12 14.5 5 20M12 14.5 19 20"/>'},
-    {name:"Brushless Motors", icon:'<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 6V3M12 21v-3M6 12H3M21 12h-3"/>'},
-    {name:"Frames", icon:'<path d="M12 3 21 12 12 21 3 12z"/><circle cx="12" cy="12" r="2"/>'},
-    {name:"FC & ESC Stacks", icon:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/>'},
-    {name:"FPV Cameras", icon:'<rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.5"/>'},
-    {name:"VTX", icon:'<path d="M4 18V10M9 18V6M14 18V8M19 18V4"/>'},
-    {name:"Transmitters", icon:'<rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="8.5" cy="12" r="1.6"/><circle cx="15.5" cy="12" r="1.6"/>'},
-    {name:"Receivers", icon:'<path d="M5 12h14M8 8h8M10 16h4"/>'},
-    {name:"Propellers", icon:'<path d="M12 12c-4-6-9-6-9-2s5 2 9 2zm0 0c4-6 9-6 9-2s-5 2-9 2zm0 0c-4 6-9 6-9 2s5-2 9-2zm0 0c4 6 9 6 9 2s-5-2-9-2z"/>'},
-    {name:"Servos & Parts", icon:'<path d="M4 7h16v10H4z"/><circle cx="12" cy="12" r="3"/>'}
-  ];
+const WHATSAPP = "8615732660330";
 
-  // Featured product placeholder data (titles only; price/specs added later)
-  const products = [
-    {title:"5-Inch FPV Racing Drone", badge:"New"},
-    {title:"3.5-Inch Freestyle Drone", badge:"Popular"},
-    {title:"2-Inch Micro FPV Drone", badge:"Popular"},
-    {title:"10-Inch Long-Range Drone", badge:"New"},
-    {title:"Brushless Motor Set", badge:""},
-    {title:"Carbon Fiber Frame Kit", badge:""},
-    {title:"Flight Controller Stack", badge:""},
-    {title:"FPV Camera Module", badge:""}
-  ];
+// category meta
+const cats = {
+  drone:  { label: "FPV Drone",   grid: "grid-drone",  count: "count-drone"  },
+  motor:  { label: "Brushless Motor", grid: "grid-motor", count: "count-motor" },
+  servo:  { label: "RC Servo",    grid: "grid-servo",  count: "count-servo"  }
+};
 
-  const svgWrap = (inner) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>';
+// variants: [label, price USD] — prices shown are retail list (2x source unit price)
+const products = [
+  // ---- FPV Drones ----
+  { id:"d-angel16", cat:"drone", sku:"UAN4018", name:"Angel16 1.6\" Micro FPV Drone",
+    spec:["1.6\" wheelbase, 45g all-up weight","2S 450mAh battery, ~4–6 min flight","ELRS 2.4G receiver, ~500m video range","Camera 1200TVL, 30–50 km/h"],
+    img:"assets/products/d-angel16.jpg",
+    variants:[["Standard", 208.00]] },
+  { id:"d-angel20", cat:"drone", sku:"UAN4022", name:"Angel20 2\" Freestyle FPV Drone",
+    spec:["2\" freestyle frame, 95mm wheelbase, 55g","2S battery, ~4–6 min flight","ELRS 2.4G receiver, ~500m video range","30–50 km/h"],
+    img:"assets/products/d-angel20.jpg",
+    variants:[["Standard", 208.00]] },
+  { id:"d-angel25", cat:"drone", sku:"UAN4001", name:"2.5\" FPV Racing Drone",
+    spec:["2.5\" frame, 118mm wheelbase, 115g","3–4S battery, ~4–6 min flight","~1km video range, 50–80 km/h","Receiver: PNP / ELRS 2.4G / ELRS 915M"],
+    img:"assets/products/d-angel25.jpg",
+    variants:[["PNP", 202.00], ["BNF ELRS 2.4G", 216.00], ["BNF ELRS 915M", 214.00]] },
+  { id:"d-angel30", cat:"drone", sku:"UAN4005", name:"Angel30 3\" FPV Drone",
+    spec:["3\" frame, 149mm wheelbase, 130g","4–6S battery, ~4–6 min flight","~1km video range, 50–80 km/h","Receiver: PNP / ELRS 2.4G / ELRS 915M"],
+    img:"assets/products/d-angel30.jpg",
+    variants:[["PNP", 210.00], ["BNF ELRS 2.4G", 224.00], ["BNF ELRS 915M", 220.00]] },
+  { id:"d-angel35", cat:"drone", sku:"UAN4013", name:"Angel35 3.5\" FPV Drone",
+    spec:["3.5\" frame, 155mm wheelbase, 168g","4S battery, ~4–6 min flight","~1km video range, 70–100 km/h","Receiver: PNP / ELRS 2.4G / ELRS 915M"],
+    img:"assets/products/d-angel35.jpg",
+    variants:[["PNP", 206.00], ["BNF ELRS 2.4G", 218.00], ["BNF ELRS 915M", 216.00]] },
+  { id:"d-angel50", cat:"drone", sku:"Angel50", name:"Angel50 5\" Racing FPV Drone",
+    spec:["5\" racing frame, 306g, 4S 1500mAh","~7–9 min flight, ~1km range, 70–100 km/h","Motor 2306 2400KV, 60A ESC, F405 FC","1800TVL camera; PNP / ELRS 2.4G / ELRS 915M"],
+    img:"assets/products/d-angel50.jpg",
+    variants:[["PNP", 210.00], ["BNF ELRS 2.4G", 226.00], ["BNF ELRS 915M", 224.00]] },
 
-  document.getElementById('catGrid').innerHTML = categories.map(c =>
-    '<a class="cat-card" href="#featured"><div class="cat-icon">'+svgWrap(c.icon)+'</div><h3>'+c.name+'</h3></a>'
-  ).join('');
+  // ---- Brushless Motors ----
+  { id:"m-x2807", cat:"motor", sku:"DYS246", name:"X2807 Outrunner Motor 1300/1500/1700KV",
+    spec:["2–6S, 12N14P, 48.6g","4mm shaft, prop 6\"–7\""], img:"assets/products/m-x2807.jpg",
+    variants:[["1300KV", 11.50], ["1500KV", 11.50], ["1700KV", 11.50]] },
+  { id:"m-a2807", cat:"motor", sku:"DYS257", name:"A2807 Outrunner Motor 1300/1500/1700KV",
+    spec:["2–6S, 12N14P, 48.6g","4mm shaft, prop 6\"–7\""], img:"assets/products/m-a2807.jpg",
+    variants:[["1300KV", 11.50], ["1500KV", 11.50], ["1700KV", 11.50]] },
+  { id:"m-x2810", cat:"motor", sku:"DYS251", name:"X2810 Outrunner Motor 900/1100/1300KV",
+    spec:["6S, 12N14P, 64g","Stator 28mm, M5 mount"], img:"assets/products/m-x2810.jpg",
+    variants:[["900KV", 12.48], ["1100KV", 12.48], ["1300KV", 12.48]] },
+  { id:"m-x2812", cat:"motor", sku:"DYS249", name:"X2812 Outrunner Motor 900/1115KV",
+    spec:["2–6S, 12N14P, 72g","M5 shaft, prop CF9×4.7"], img:"assets/products/m-x2812.jpg",
+    variants:[["900KV", 13.14], ["1115KV", 13.14]] },
+  { id:"m-x3110", cat:"motor", sku:"DYS260", name:"X3110 Outrunner Motor 900/1050KV",
+    spec:["4–6S, 89g, 1500W peak","5mm shaft, 19mm mounting"], img:"assets/products/m-x3110.jpg",
+    variants:[["900KV", 21.34], ["1050KV", 21.34]] },
+  { id:"m-x3115", cat:"motor", sku:"DYS254", name:"X3115 Outrunner Motor 900/1050/1200KV",
+    spec:["6S, 12N14P, 150g","Stator 31mm, 6S 50A ESC"], img:"assets/products/m-x3115.jpg",
+    variants:[["900KV", 16.42], ["1050KV", 16.42], ["1200KV", 16.42]] },
+  { id:"m-x3515", cat:"motor", sku:"DYS291", name:"X3515 Outrunner Motor 400/580/700KV",
+    spec:["2–8S option, 12N14P, 190g","6mm shaft, prop 12\"–13\""], img:"assets/products/m-x3515.jpg",
+    variants:[["400KV", 22.34], ["580KV", 22.34], ["700KV", 22.34]] },
+  { id:"m-x4108", cat:"motor", sku:"DYS294", name:"X4108 Outrunner Motor 380/600KV",
+    spec:["2–8S option, 24N22P, 89g","5mm shaft, prop 12\"–14\""], img:"assets/products/m-x4108.jpg",
+    variants:[["380KV", 23.00], ["600KV", 23.00]] },
+  { id:"m-x4115", cat:"motor", sku:"DYS290", name:"X4115 Outrunner Motor 400/650KV",
+    spec:["3–8S, 12N14P, 206g","6mm shaft, 900W continuous"], img:"assets/products/m-x4115.jpg",
+    variants:[["400KV", 28.90], ["650KV", 28.90]] },
+  { id:"m-x4215", cat:"motor", sku:"DYS297", name:"X4215 Outrunner Motor 400/650KV",
+    spec:["3–8S, 12N14P, 224g","6mm shaft, prop CF15×5.0"], img:"assets/products/m-x4215.jpg",
+    variants:[["400KV", 30.24], ["650KV", 30.24]] },
+  { id:"m-x4320", cat:"motor", sku:"DYS304", name:"X4320 Outrunner Motor 350KV",
+    spec:["3–8S, 12N14P, 297g","6mm shaft, 3683W peak"], img:"assets/products/m-x4320.jpg",
+    variants:[["350KV", 35.70]] },
+  { id:"m-x4720", cat:"motor", sku:"X4720", name:"X4720 Outrunner Motor 300KV",
+    spec:["12S, 12N14P, 330g","6mm shaft, prop 13\"–15\""], img:"assets/products/m-x4720.jpg",
+    variants:[["300KV", 58.42]] },
+  { id:"m-x5210", cat:"motor", sku:"DYS287", name:"X5210 Outrunner Motor 340/500KV",
+    spec:["4–8S, 12N14P, 2300W peak","4mm shaft, 60.8mm frame"], img:"assets/products/m-x5210.jpg",
+    variants:[["340KV", 58.42], ["500KV", 58.42]] },
+  { id:"m-x5215", cat:"motor", sku:"DYS285", name:"X5215 Outrunner Motor 330/500KV",
+    spec:["4–8S, 12N14P, 356g","4mm shaft, prop 6\"–7\""], img:"assets/products/m-x5215.jpg",
+    variants:[["330KV", 64.90], ["500KV", 64.90]] },
+  { id:"m-x5315", cat:"motor", sku:"DYS306", name:"X5315 Outrunner Motor 250/340/420KV",
+    spec:["4–8S, 12N14P, 306g","4mm shaft, 2570W continuous"], img:"assets/products/m-x5315.jpg",
+    variants:[["250KV", 58.42], ["340KV", 58.42], ["420KV", 58.42]] },
+  { id:"m-be5208", cat:"motor", sku:"DYS318", name:"BE5208 Motor 300KV",
+    spec:["8S, 24N22P, 183g","8mm shaft, prop 15\"–18\""], img:"assets/products/m-be5208.jpg",
+    variants:[["300KV", 42.18]] },
+  { id:"m-be6007", cat:"motor", sku:"DYS319", name:"BE6007 Motor 160/320KV",
+    spec:["8S, 24N22P, 167g","8mm shaft, prop 18\"–19\""], img:"assets/products/m-be6007.jpg",
+    variants:[["160KV", 51.92], ["320KV", 51.92]] },
+  { id:"m-be6218", cat:"motor", sku:"DYS320", name:"BE6218 Motor 200KV",
+    spec:["12S, 24N22P, 370g","8mm shaft, prop 19\"–24\""], img:"assets/products/m-be6218.jpg",
+    variants:[["200KV", 58.42]] },
+  { id:"m-shu2306", cat:"motor", sku:"DYS218", name:"Shu 2306 Motor 1700/2500KV",
+    spec:["3–4S, NP, 33.6g","28.5×17mm, 705W peak"], img:"assets/products/m-shu2306.jpg",
+    variants:[["1700KV", 11.68], ["2500KV", 11.68]] },
+  { id:"m-wei2207", cat:"motor", sku:"DYS221", name:"Wei 2207 Motor 1750/2300KV",
+    spec:["3–4S, NP, 34.7g","27.7×18.2mm, 579W peak"], img:"assets/products/m-wei2207.jpg",
+    variants:[["1750KV", 11.68], ["2300KV", 11.68]] },
+  { id:"m-wu2206", cat:"motor", sku:"DYS755", name:"Wu 2206 Motor 1750/2400/2700KV",
+    spec:["3–4S, NP, 31.2g","27.7×18.7mm, 523W peak"], img:"assets/products/m-wu2206.jpg",
+    variants:[["1750KV", 11.68], ["2400KV", 11.68], ["2700KV", 11.68]] },
+  { id:"m-sunfun2207", cat:"motor", sku:"DYS793", name:"SUN FUN 2207 Motor 1750/2450/2750KV",
+    spec:["3–4S, NP, 35.4g","27.7×18.7mm, 579W peak"], img:"assets/products/m-sunfun2207.jpg",
+    variants:[["1750KV", 11.68], ["2450KV", 11.68], ["2750KV", 11.68]] },
+  { id:"m-sunfun2306", cat:"motor", sku:"DYS740", name:"SUN FUN 2306 Motor 1750/2500KV",
+    spec:["3–4S, NP, 34.5g","28.5×17mm, 705W peak"], img:"assets/products/m-sunfun2306.jpg",
+    variants:[["1750KV", 11.68], ["2500KV", 11.68]] },
+  { id:"m-d2826", cat:"motor", sku:"DYS073", name:"D2826 Motor 930/1000/1400/2200KV",
+    spec:["2–3S LiPo, 50g","3.175mm shaft, prop 7×3 / 7×4"], img:"assets/products/m-d2826.jpg",
+    variants:[["930KV", 12.68], ["1000KV", 12.68], ["1400KV", 12.68], ["2200KV", 12.68]] },
+  { id:"m-d2822", cat:"motor", sku:"DYS766", name:"D2822 Motor 1100/1450/1800/2600KV",
+    spec:["2–3S LiPo, 38g","3.175mm shaft, prop 7×3 / 6×4"], img:"assets/products/m-d2822.jpg",
+    variants:[["1100KV", 11.34], ["1450KV", 11.34], ["1800KV", 11.34], ["2600KV", 11.34]] },
+  { id:"m-d2830", cat:"motor", sku:"DYS770", name:"D2830 Motor 750/850/1000/1300KV",
+    spec:["2–4S LiPo, 52g","3.17mm shaft, prop 9×6 / 7×3"], img:"assets/products/m-d2830.jpg",
+    variants:[["750KV", 12.68], ["850KV", 12.68], ["1000KV", 12.68], ["1300KV", 12.68]] },
+  { id:"m-d2836", cat:"motor", sku:"DYS774", name:"D2836 Motor 750/880/1120/1500KV",
+    spec:["2–4S LiPo, 70g","4mm shaft, 28×36mm"], img:"assets/products/m-d2836.jpg",
+    variants:[["750KV", 14.00], ["880KV", 14.00], ["1120KV", 14.00], ["1500KV", 14.00]] },
+  { id:"m-d3530", cat:"motor", sku:"DYS778", name:"D3530 Motor 1100/1400/1700KV",
+    spec:["2–4S LiPo, 35×30mm","Pull 1100–1240g"], img:"assets/products/m-d3530.jpg",
+    variants:[["1100KV", 15.00], ["1400KV", 15.00], ["1700KV", 15.00]] },
+  { id:"m-d3542", cat:"motor", sku:"DYS785", name:"D3542 Motor 1000/1250/1450KV",
+    spec:["2–4S LiPo, 35×42mm","Pull 1260–1420g"], img:"assets/products/m-d3542.jpg",
+    variants:[["1000KV", 18.34], ["1250KV", 18.34], ["1450KV", 18.34]] },
+  { id:"m-d3548", cat:"motor", sku:"DYS788", name:"D3548 Motor 790/900/1100KV",
+    spec:["3–5S LiPo, 35×48mm","Pull 1650–2150g"], img:"assets/products/m-d3548.jpg",
+    variants:[["790KV", 20.00], ["900KV", 20.00], ["1100KV", 20.00]] },
+  { id:"m-d3536", cat:"motor", sku:"DYS781", name:"D3536 Motor 910/1000/1250/1450KV",
+    spec:["2–4S LiPo, 35×36mm","Pull 1050–1380g"], img:"assets/products/m-d3536.jpg",
+    variants:[["910KV", 16.68], ["1000KV", 16.68], ["1250KV", 16.68], ["1450KV", 16.68]] },
 
-  document.getElementById('prodGrid').innerHTML = products.map(p =>
-    '<article class="prod-card">' +
-      '<div class="prod-img">'+svgWrap('<circle cx="12" cy="12" r="2.2"/><path d="M12 9.5 5 4M12 9.5 19 4M12 14.5 5 20M12 14.5 19 20"/><circle cx="5" cy="4" r="1.6"/><circle cx="19" cy="4" r="1.6"/><circle cx="5" cy="20" r="1.6"/><circle cx="19" cy="20" r="1.6"/>')+'</div>' +
-      '<div class="prod-body">' + (p.badge ? '<span class="badge">'+p.badge+'</span>' : '') +
-        '<h3>'+p.title+'</h3><div class="price">Price on request</div>' +
-      '</div>' +
-    '</article>'
-  ).join('');
+  // ---- RC Servos ----
+  { id:"s-da5515", cat:"servo", sku:"DYS271", name:"DA5515 15KG Digital Servo",
+    spec:["15KG torque, digital, 40×20×40.5mm, 80g","PWM 500–2500µs, 4.8–8.4V","180° / 270° / 360°"],
+    img:"assets/products/s-da5515.jpg",
+    variants:[["180°", 24.46], ["270°", 24.66], ["360°", 26.54]] },
+  { id:"s-da5525", cat:"servo", sku:"DYS272", name:"DA5525 25KG Digital Servo",
+    spec:["25KG torque, digital, 40×20×40.5mm, 78g","PWM 500–2500µs, 4.8–8.4V","180° / 270° / 360°"],
+    img:"assets/products/s-da5525.jpg",
+    variants:[["180°", 24.46], ["270°", 24.66], ["360°", 26.54]] },
+  { id:"s-da5535", cat:"servo", sku:"DYS273", name:"DA5535 35KG Digital Servo",
+    spec:["35KG torque, digital, 40×20×40.5mm, 78g","PWM 500–2500µs, 4.8–8.4V","180° / 270° / 360°"],
+    img:"assets/products/s-da5535.jpg",
+    variants:[["180°", 24.46], ["270°", 24.66], ["360°", 26.54]] },
+  { id:"s-da5535gs", cat:"servo", sku:"DYS262", name:"DA5535GS 35KG Brushless Servo",
+    spec:["35KG torque, brushless, 40×20×40.5mm, 75g","PWM 500–2500µs, 6.0–8.4V","180° / 270° / 360°"],
+    img:"assets/products/s-da5535gs.jpg",
+    variants:[["180°", 38.92], ["270°", 38.92], ["360°", 42.16]] },
+  { id:"s-da5545gs", cat:"servo", sku:"DYS263", name:"DA5545GS 45KG Brushless Servo",
+    spec:["45KG torque, brushless, 40×20×40.5mm, 75g","PWM 500–2500µs, 6.0–8.4V","180° / 270° / 360°"],
+    img:"assets/products/s-da5545gs.jpg",
+    variants:[["180°", 38.92], ["270°", 38.92], ["360°", 42.16]] },
+  { id:"s-da5555gs", cat:"servo", sku:"DYS264", name:"DA5555GS 55KG Brushless Servo",
+    spec:["55KG torque, brushless, magnetic encoder, 78g","PWM 500–2500µs, 6.0–8.4V","180° / 270° / 360°"],
+    img:"assets/products/s-da5555gs.jpg",
+    variants:[["180°", 40.68], ["270°", 40.68], ["360°", 42.16]] },
+  { id:"s-ha7525", cat:"servo", sku:"DYS265", name:"HA7525GS 25KG Brushless Servo",
+    spec:["25KG torque, brushless, 40×20×40.5mm, 75g","PWM 500–2500µs, 6.0–8.4V","180° / 270° / 360°"],
+    img:"assets/products/s-ha7525.jpg",
+    variants:[["180°", 52.48], ["270°", 52.48], ["360°", 52.48]] },
+  { id:"s-ha7535", cat:"servo", sku:"DYS266", name:"HA7535GS 35KG Brushless Servo",
+    spec:["35KG torque, brushless, 40×20×40.5mm, 75g","PWM 500–2500µs, 6.0–8.4V","180° / 270° / 360°"],
+    img:"assets/products/s-ha7535.jpg",
+    variants:[["180°", 52.48], ["270°", 52.48], ["360°", 52.48]] },
+  { id:"s-ha7545", cat:"servo", sku:"DYS267", name:"HA7545GS 45KG Brushless Servo",
+    spec:["45KG torque, brushless, 40×20×40.5mm, 78g","PWM 500–2500µs, 6.0–8.4V","180° / 270° / 360°"],
+    img:"assets/products/s-ha7545.jpg",
+    variants:[["180°", 52.48], ["270°", 52.48], ["360°", 52.48]] },
+  { id:"s-ha8050", cat:"servo", sku:"DYS268", name:"HA8050GS 50KG Brushless Servo",
+    spec:["50KG torque, brushless, 40×20×40.5mm, 83g","PWM 500–2500µs, 10.0–15V","180° / 270° / 360°"],
+    img:"assets/products/s-ha8050.jpg",
+    variants:[["180°", 56.60], ["270°", 56.60], ["360°", 56.60]] },
+  { id:"s-ha8051", cat:"servo", sku:"DYS269", name:"HA8051GS 51KG Brushless Servo",
+    spec:["51KG torque, brushless, 40×20×40.5mm, 75g","PWM 500–2500µs, 6.0–8.4V","180° / 270° / 360°"],
+    img:"assets/products/s-ha8051.jpg",
+    variants:[["180°", 56.60], ["270°", 56.60], ["360°", 56.60]] },
+  { id:"s-ha8055", cat:"servo", sku:"DYS270", name:"HA8055GS 55KG Brushless Servo",
+    spec:["55KG torque, brushless, 40×20×40.5mm, 81g","PWM 500–2500µs, 6.0–8.4V","180° / 270° / 360°"],
+    img:"assets/products/s-ha8055.jpg",
+    variants:[["180°", 56.60], ["270°", 56.60], ["360°", 56.60]] },
+  { id:"s-ha8070", cat:"servo", sku:"DYS275", name:"HA8070GS 70KG Brushless Servo",
+    spec:["70KG torque, brushless, 40×20×40.5mm, 89g","PWM 500–2500µs, 10.0–15V","180° / 270° / 360°"],
+    img:"assets/products/s-ha8070.jpg",
+    variants:[["180°", 67.80], ["270°", 67.80], ["360°", 67.80]] },
+  { id:"s-ha8160", cat:"servo", sku:"DYS274", name:"HA8160GS 60KG Brushless Servo",
+    spec:["60KG torque, brushless, 40×20×40.5mm, 83g","PWM 500–2500µs, 10.0–15V","180° / 270° / 360°"],
+    img:"assets/products/s-ha8160.jpg",
+    variants:[["180°", 60.72], ["270°", 60.72], ["360°", 60.72]] }
+];
 
-  // Mobile menu
-  const burger = document.getElementById('burger');
-  const menu = document.getElementById('menu');
-  burger.addEventListener('click', () => menu.classList.toggle('open'));
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+const fmt = n => "$" + n.toFixed(2);
+const fromPrice = p => Math.min(...p.variants.map(v => v[1]));
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+function waLink(name){
+  const text = encodeURIComponent("Hi SkyHobby, I'm interested in: " + name);
+  return "https://wa.me/" + WHATSAPP + "?text=" + text;
+}
+
+function cardHTML(p){
+  const from = fromPrice(p);
+  return `<article class="card" data-id="${p.id}">
+    <div class="card-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+    <div class="card-body">
+      <span class="card-cat">${cats[p.cat].label}</span>
+      <h3>${p.name}</h3>
+      <div class="card-spec">${p.spec[0]}</div>
+      <div class="card-foot">
+        <div class="price"><small>From</small> ${fmt(from)}</div>
+        <span class="card-cta">View →</span>
+      </div>
+    </div>
+  </article>`;
+}
+
+for (const key of Object.keys(cats)){
+  const list = products.filter(p => p.cat === key);
+  document.getElementById(cats[key].grid).innerHTML = list.map(cardHTML).join("");
+  document.getElementById(cats[key].count).textContent = list.length + " items";
+}
+
+// Modal
+const mask = document.getElementById("modalMask");
+const modalBox = document.getElementById("modalBox");
+
+function openModal(p){
+  const from = fromPrice(p);
+  const variants = p.variants.map(v =>
+    `<div class="variant-row"><span>${v[0]}</span><span class="v-price">${fmt(v[1])}</span></div>`
+  ).join("");
+  modalBox.innerHTML = `
+    <div class="modal-img"><img src="${p.img}" alt="${p.name}"></div>
+    <div class="modal-body"><div class="inner">
+      <span class="card-cat">${cats[p.cat].label} · ${p.sku}</span>
+      <h3>${p.name}</h3>
+      <div class="modal-spec">${p.spec.map(s => "<div>• " + s + "</div>").join("")}</div>
+      <div class="variant-table">${variants}</div>
+      <div class="card-foot"><div class="price"><small>From</small> ${fmt(from)}</div></div>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="${waLink(p.name)}" target="_blank" rel="noopener">Inquire on WhatsApp</a>
+        <a class="btn btn-ghost" href="mailto:505316892@qq.com?subject=${encodeURIComponent("Inquiry: " + p.name)}">Email Us</a>
+      </div>
+    </div></div>`;
+  mask.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal(){ mask.classList.remove("open"); document.body.style.overflow = ""; }
+
+document.body.addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if (card){
+    const p = products.find(x => x.id === card.dataset.id);
+    if (p) openModal(p);
+  }
+});
+document.getElementById("modalClose").addEventListener("click", closeModal);
+mask.addEventListener("click", e => { if (e.target === mask) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+// Mobile menu
+const burger = document.getElementById("burger");
+const menu = document.getElementById("menu");
+burger.addEventListener("click", () => menu.classList.toggle("open"));
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
