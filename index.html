@@ -10,6 +10,14 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied', wait_for_update:500});
+  (function(){
+    try{
+      var c = localStorage.getItem('ga_consent');
+      if(c === 'granted') gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+      else if(c === 'denied') gtag('consent','update',{analytics_storage:'denied'});
+    }catch(e){}
+  })();
   gtag('js', new Date());
   gtag('config', 'G-9WLNR2FPD6', {send_page_view: true});
 </script>
@@ -569,5 +577,29 @@ document.getElementById("year").textContent = new Date().getFullYear();
     <span class="wa-text">Chat on WhatsApp</span>
   </span>
 </a>
+
+<div id="cookie-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:70;background:#111820;color:#fff;padding:16px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.18)">
+  <p style="margin:0;flex:1;min-width:240px;font-size:14px;line-height:1.5">We use cookies to analyze site traffic and improve our store. You can accept or decline analytics cookies.</p>
+  <button id="cookie-accept" style="background:#25D366;color:#fff;border:0;border-radius:980px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer">Accept</button>
+  <button id="cookie-decline" style="background:transparent;color:#fff;border:1px solid #555;border-radius:980px;padding:10px 20px;font-size:14px;font-weight:500;cursor:pointer">Decline</button>
+</div>
+<script>
+(function(){
+  var bar = document.getElementById('cookie-bar');
+  function hide(){ bar.style.display = 'none'; }
+  function set(choice){
+    try{ localStorage.setItem('ga_consent', choice); }catch(e){}
+    gtag('consent','update', choice==='granted'
+      ? {ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}
+      : {analytics_storage:'denied'});
+    hide();
+  }
+  var stored = null;
+  try{ stored = localStorage.getItem('ga_consent'); }catch(e){}
+  if(stored){ hide(); }
+  document.getElementById('cookie-accept').addEventListener('click', function(){ set('granted'); });
+  document.getElementById('cookie-decline').addEventListener('click', function(){ set('denied'); });
+})();
+</script>
 </body>
 </html>
