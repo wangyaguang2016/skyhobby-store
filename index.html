@@ -185,6 +185,7 @@
     </a>
     <nav class="menu" id="menu">
       <a href="#drones">FPV Drones</a>
+      <a href="#kits">DIY Kits</a>
       <a href="#motors">Motors</a>
       <a href="#servos">Servos</a>
       <a href="#custom">Custom Build</a>
@@ -218,6 +219,16 @@
         <span class="count" id="count-drone"></span>
       </div>
       <div class="grid" id="grid-drone"></div>
+    </div>
+  </section>
+
+  <section class="cat" id="kits">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>DIY Learning Kits</h2><p>Screw-free mini assembly drones for classroom teaching, youth training and beginner practice.</p></div>
+        <span class="count" id="count-kit"></span>
+      </div>
+      <div class="grid" id="grid-kit"></div>
     </div>
   </section>
 
@@ -268,6 +279,7 @@
       <h4>Shop</h4>
       <ul>
         <li><a href="#drones">FPV Drones</a></li>
+        <li><a href="#kits">DIY Learning Kits</a></li>
         <li><a href="#motors">Brushless Motors</a></li>
         <li><a href="#servos">RC Servos</a></li>
       </ul>
@@ -311,6 +323,7 @@ function gaEvent(name, params){ if(typeof gtag === 'function') gtag('event', nam
 // category meta
 const cats = {
   drone:  { label: "FPV Drone",   grid: "grid-drone",  count: "count-drone"  },
+  kit:    { label: "DIY Learning Kit", grid: "grid-kit", count: "count-kit" },
   motor:  { label: "Brushless Motor", grid: "grid-motor", count: "count-motor" },
   servo:  { label: "RC Servo",    grid: "grid-servo",  count: "count-servo"  }
 };
@@ -342,6 +355,11 @@ const products = [
     spec:["5\" racing frame, 306g, 4S 1500mAh","~7–9 min flight, ~1km range, 70–100 km/h","Motor 2306 2400KV, 60A ESC, F405 FC","1800TVL camera; PNP / ELRS 2.4G / ELRS 915M"],
     img:"assets/products/d-angel50.jpg",
     variants:[["PNP", 210.00], ["BNF ELRS 2.4G", 226.00], ["BNF ELRS 915M", 224.00]] },
+  { id:"k-diy01", cat:"kit", sku:"DIY-KIT01", name:"Mini DIY Assembly Drone Kit",
+    spec:["Mini pocket quadcopter with prop guards","Screw-free DIY assembly, ready to fly after build","Altitude hold, headless mode, LED night lights","Aerial Edition: 0.3MP camera; No-Camera Edition available"],
+    img:"assets/products/k-diy01.jpg",
+    contact:true,
+    variants:[["Aerial Edition · 0.3MP Camera", null], ["No Camera Edition", null]] },
 
   // ---- Brushless Motors ----
   { id:"m-x2807", cat:"motor", sku:"DYS246", name:"X2807 Outrunner Motor 1300/1500/1700KV",
@@ -498,7 +516,10 @@ const products = [
 ];
 
 const fmt = n => "$" + n.toFixed(2);
-const fromPrice = p => Math.min(...p.variants.map(v => v[1]));
+const fromPrice = p => Math.min(...p.variants.map(v => v[1]).filter(v => v != null));
+const priceHtml = p => p.contact
+  ? '<div class="price">Contact for Price</div>'
+  : `<div class="price"><small>From</small> ${fmt(fromPrice(p))}</div>`;
 
 function waLink(name){
   const text = encodeURIComponent("Hi SkyHobby, I'm interested in: " + name);
@@ -506,7 +527,6 @@ function waLink(name){
 }
 
 function cardHTML(p){
-  const from = fromPrice(p);
   return `<article class="card" data-id="${p.id}">
     <div class="card-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
     <div class="card-body">
@@ -514,7 +534,7 @@ function cardHTML(p){
       <h3>${p.name}</h3>
       <div class="card-spec">${p.spec[0]}</div>
       <div class="card-foot">
-        <div class="price"><small>From</small> ${fmt(from)}</div>
+        ${priceHtml(p)}
         <span class="card-cta">View →</span>
       </div>
     </div>
@@ -532,9 +552,8 @@ const mask = document.getElementById("modalMask");
 const modalBox = document.getElementById("modalBox");
 
 function openModal(p){
-  const from = fromPrice(p);
   const variants = p.variants.map(v =>
-    `<div class="variant-row"><span>${v[0]}</span><span class="v-price">${fmt(v[1])}</span></div>`
+    `<div class="variant-row"><span>${v[0]}</span><span class="v-price">${v[1] == null ? "Contact" : fmt(v[1])}</span></div>`
   ).join("");
   modalBox.innerHTML = `
     <div class="modal-img"><img src="${p.img}" alt="${p.name}"></div>
@@ -543,7 +562,7 @@ function openModal(p){
       <h3>${p.name}</h3>
       <div class="modal-spec">${p.spec.map(s => "<div>• " + s + "</div>").join("")}</div>
       <div class="variant-table">${variants}</div>
-      <div class="card-foot"><div class="price"><small>From</small> ${fmt(from)}</div></div>
+      <div class="card-foot">${priceHtml(p)}</div>
       <div class="modal-actions">
         <a class="btn btn-primary" href="${waLink(p.name)}" target="_blank" rel="noopener">Inquire on WhatsApp</a>
         <a class="btn btn-ghost" href="mailto:505316892@qq.com?subject=${encodeURIComponent("Inquiry: " + p.name)}">Email Us</a>
