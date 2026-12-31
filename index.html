@@ -23,7 +23,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied', wait_for_update:500});
+  gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'granted', wait_for_update:500});
   (function(){
     try{
       var c = localStorage.getItem('ga_consent');
@@ -596,7 +596,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 </a>
 
 <div id="cookie-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:100;background:#111820;color:#fff;padding:16px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.18)">
-  <p style="margin:0;flex:1;min-width:240px;font-size:14px;line-height:1.5">We use cookies to analyze site traffic and improve our store. You can accept or decline analytics cookies.</p>
+  <p style="margin:0;flex:1;min-width:240px;font-size:14px;line-height:1.5">We use analytics cookies to understand site traffic and improve our store. You can accept or decline.</p>
   <button id="cookie-accept" style="background:#25D366;color:#fff;border:0;border-radius:980px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer">Accept</button>
   <button id="cookie-decline" style="background:transparent;color:#fff;border:1px solid #555;border-radius:980px;padding:10px 20px;font-size:14px;font-weight:500;cursor:pointer">Decline</button>
 </div>
