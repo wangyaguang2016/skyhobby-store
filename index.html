@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SkyHobby — FPV Drones, Brushless Motors &amp; RC Servos</title>
 <meta name="description" content="SkyHobby supplies FPV racing drones, brushless motors and RC servos for FPV builds. Browse ready-to-fly quads, replacement motors and high-torque servos.">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WLNR2FPD6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9WLNR2FPD6', {send_page_view: true});
+</script>
 <style>
   :root{
     --bg:#f5f6f8; --card:#ffffff; --line:#e6e8ec; --text:#111820; --muted:#6b7280;
@@ -275,6 +283,8 @@
 <script>
 const WHATSAPP = "8615732660330";
 
+function gaEvent(name, params){ if(typeof gtag === 'function') gtag('event', name, params || {}); }
+
 // category meta
 const cats = {
   drone:  { label: "FPV Drone",   grid: "grid-drone",  count: "count-drone"  },
@@ -516,6 +526,12 @@ function openModal(p){
         <a class="btn btn-ghost" href="mailto:505316892@qq.com?subject=${encodeURIComponent("Inquiry: " + p.name)}">Email Us</a>
       </div>
     </div></div>`;
+  gaEvent('view_product', {product_id:p.id, product_name:p.name, product_category:cats[p.cat].label, sku:p.sku});
+  modalBox.querySelectorAll('.modal-actions a').forEach(a=>{
+    a.addEventListener('click', ()=>{
+      gaEvent('start_inquiry', {product_id:p.id, product_name:p.name, product_category:cats[p.cat].label, channel: a.href.startsWith('mailto:') ? 'email' : 'whatsapp'});
+    });
+  });
   mask.classList.add("open");
   document.body.style.overflow = "hidden";
 }
@@ -527,6 +543,12 @@ document.body.addEventListener("click", e => {
     const p = products.find(x => x.id === card.dataset.id);
     if (p) openModal(p);
   }
+});
+document.addEventListener("click", e=>{
+  const a = e.target.closest("a[href]");
+  if(!a) return;
+  if(a.href.includes("wa.me")) gaEvent('contact_click', {channel:'whatsapp'});
+  else if(a.href.startsWith("mailto:")) gaEvent('contact_click', {channel:'email'});
 });
 document.getElementById("modalClose").addEventListener("click", closeModal);
 mask.addEventListener("click", e => { if (e.target === mask) closeModal(); });
