@@ -69,6 +69,8 @@
   .btn-primary:hover{background:var(--accent-dark)}
   .btn-ghost{border-color:var(--line);color:var(--text);background:#fff}
   .burger{display:none;background:none;border:0;color:var(--text);cursor:pointer}
+  .lang-select{font:inherit;font-size:14px;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
+  [dir="rtl"] .menu,[dir="rtl"] .nav-cta,[dir="rtl"] .contact-strip .wrap{flex-direction:row-reverse}
 
   /* Hero */
   .hero{padding:64px 0 30px;text-align:center}
@@ -169,7 +171,7 @@
   <div class="wrap">
     <span>WhatsApp: <b><a href="https://wa.me/8615732660330" target="_blank" rel="noopener">+86 157 3266 0330</a></b></span>
     <span>Email: <b><a href="mailto:505316892@qq.com">505316892@qq.com</a></b></span>
-    <span>Wholesale &amp; bulk orders welcome</span>
+    <span data-i18n="wholesale">Wholesale &amp; bulk orders welcome</span>
   </div>
 </div>
 
@@ -184,14 +186,15 @@
       <span>Sky<b>Hobby</b></span>
     </a>
     <nav class="menu" id="menu">
-      <a href="#drones">FPV Drones</a>
-      <a href="#kits">DIY Kits</a>
-      <a href="#motors">Motors</a>
-      <a href="#servos">Servos</a>
-      <a href="#custom">Custom Build</a>
+      <a href="#drones" data-i18n="navDrones">FPV Drones</a>
+      <a href="#kits" data-i18n="navKits">DIY Kits</a>
+      <a href="#motors" data-i18n="navMotors">Motors</a>
+      <a href="#servos" data-i18n="navServos">Servos</a>
+      <a href="#custom" data-i18n="navCustom">Custom Build</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-primary" href="#drones">Shop Now</a>
+      <select class="lang-select" id="langSelect" aria-label="Language"></select>
+      <a class="btn btn-primary" href="#drones" data-i18n="navShop">Shop Now</a>
       <button class="burger" id="burger" aria-label="Menu">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -202,12 +205,12 @@
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow">FPV · RC · Ready to Build</span>
-      <h1>FPV Drones, Motors &amp; Servos for Your Next Build</h1>
-      <p>Complete FPV quads, replacement brushless motors and high-torque RC servos — sourced and ready to ship for racing, freestyle and fixed-wing setups.</p>
+      <span class="eyebrow" data-i18n="eyebrow">FPV · RC · Ready to Build</span>
+      <h1 data-i18n="heroTitle">FPV Drones, Motors &amp; Servos for Your Next Build</h1>
+      <p data-i18n="heroSub">Complete FPV quads, replacement brushless motors and high-torque RC servos — sourced and ready to ship for racing, freestyle and fixed-wing setups.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#drones">Browse Products</a>
-        <a class="btn btn-ghost" href="#custom">Request a Quote</a>
+        <a class="btn btn-primary" href="#drones" data-i18n="browse">Browse Products</a>
+        <a class="btn btn-ghost" href="#custom" data-i18n="quote">Request a Quote</a>
       </div>
     </div>
   </section>
@@ -215,7 +218,7 @@
   <section class="cat" id="drones">
     <div class="wrap">
       <div class="sec-head">
-        <div><h2>FPV Drones</h2><p>Ready-to-fly and PNP FPV quads across micro, 2.5", 3", 3.5" and 5" sizes.</p></div>
+        <div><h2 data-i18n="dronesT">FPV Drones</h2><p data-i18n="dronesS">Ready-to-fly and PNP FPV quads across micro, 2.5", 3", 3.5" and 5" sizes.</p></div>
         <span class="count" id="count-drone"></span>
       </div>
       <div class="grid" id="grid-drone"></div>
@@ -225,7 +228,7 @@
   <section class="cat" id="kits">
     <div class="wrap">
       <div class="sec-head">
-        <div><h2>DIY Learning Kits</h2><p>Screw-free mini assembly drones for classroom teaching, youth training and beginner practice.</p></div>
+        <div><h2 data-i18n="kitsT">DIY Learning Kits</h2><p data-i18n="kitsS">Screw-free mini assembly drones for classroom teaching, youth training and beginner practice.</p></div>
         <span class="count" id="count-kit"></span>
       </div>
       <div class="grid" id="grid-kit"></div>
@@ -235,7 +238,7 @@
   <section class="cat" id="motors">
     <div class="wrap">
       <div class="sec-head">
-        <div><h2>Brushless Motors</h2><p>Outrunner brushless motors for micro quads through long-range and fixed-wing.</p></div>
+        <div><h2 data-i18n="motorsT">Brushless Motors</h2><p data-i18n="motorsS">Outrunner brushless motors for micro quads through long-range and fixed-wing.</p></div>
         <span class="count" id="count-motor"></span>
       </div>
       <div class="grid" id="grid-motor"></div>
@@ -245,7 +248,7 @@
   <section class="cat" id="servos">
     <div class="wrap">
       <div class="sec-head">
-        <div><h2>RC Servos</h2><p>Digital and brushless servos from 15KG to 70KG, 180° / 270° / 360° options.</p></div>
+        <div><h2 data-i18n="servosT">RC Servos</h2><p data-i18n="servosS">Digital and brushless servos from 15KG to 70KG, 180° / 270° / 360° options.</p></div>
         <span class="count" id="count-servo"></span>
       </div>
       <div class="grid" id="grid-servo"></div>
@@ -254,17 +257,17 @@
 
   <section class="wrap">
     <div class="why">
-      <div class="why-card"><h3>Whole Build, One Cart</h3><p>Drones, motors and servos picked to work together, so you can complete a FPV or RC setup in one order.</p></div>
-      <div class="why-card"><h3>Bulk &amp; Wholesale</h3><p>Motors and servos are listed at quantity-friendly pricing. Contact us for large-volume and tiered quotes.</p></div>
-      <div class="why-card"><h3>Setup Support</h3><p>Compatibility, KV choice and servo torque advice are available before and after your order.</p></div>
+      <div class="why-card"><h3 data-i18n="why1T">Whole Build, One Cart</h3><p data-i18n="why1S">Drones, motors and servos picked to work together, so you can complete a FPV or RC setup in one order.</p></div>
+      <div class="why-card"><h3 data-i18n="why2T">Bulk &amp; Wholesale</h3><p data-i18n="why2S">Motors and servos are listed at quantity-friendly pricing. Contact us for large-volume and tiered quotes.</p></div>
+      <div class="why-card"><h3 data-i18n="why3T">Setup Support</h3><p data-i18n="why3S">Compatibility, KV choice and servo torque advice are available before and after your order.</p></div>
     </div>
   </section>
 
   <section class="wrap" id="custom">
     <div class="cta">
-      <h2>Need a Custom Build or Bulk Quote?</h2>
-      <p>Tell us your airframe, battery and flying style — we assemble, wire, tune and test the setup, or quote motors and servos by quantity.</p>
-      <a class="btn btn-primary" href="https://wa.me/8615732660330?text=Hi%20SkyHobby%2C%20I%27d%20like%20a%20custom%20build%20or%20bulk%20quote." target="_blank" rel="noopener">Start an Inquiry</a>
+      <h2 data-i18n="ctaT">Need a Custom Build or Bulk Quote?</h2>
+      <p data-i18n="ctaS">Tell us your airframe, battery and flying style — we assemble, wire, tune and test the setup, or quote motors and servos by quantity.</p>
+      <a class="btn btn-primary" id="ctaWa" href="https://wa.me/8615732660330?text=Hi%20SkyHobby%2C%20I%27d%20like%20a%20custom%20build%20or%20bulk%20quote." target="_blank" rel="noopener" data-i18n="ctaBtn">Start an Inquiry</a>
     </div>
   </section>
 </main>
@@ -273,37 +276,37 @@
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <a class="logo" href="#top"><span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.5 5 4M12 9.5 19 4M12 14.5 5 20M12 14.5 19 20"/></svg></span><span>Sky<b>Hobby</b></span></a>
-      <p>FPV drones, brushless motors and RC servos for pilots who want reliable, ready-to-build equipment.</p>
+      <p data-i18n="tagline">FPV drones, brushless motors and RC servos for pilots who want reliable, ready-to-build equipment.</p>
     </div>
     <div>
-      <h4>Shop</h4>
+      <h4 data-i18n="footShop">Shop</h4>
       <ul>
-        <li><a href="#drones">FPV Drones</a></li>
-        <li><a href="#kits">DIY Learning Kits</a></li>
-        <li><a href="#motors">Brushless Motors</a></li>
-        <li><a href="#servos">RC Servos</a></li>
+        <li><a href="#drones" data-i18n="navDrones">FPV Drones</a></li>
+        <li><a href="#kits" data-i18n="navKits">DIY Learning Kits</a></li>
+        <li><a href="#motors" data-i18n="navMotors">Brushless Motors</a></li>
+        <li><a href="#servos" data-i18n="navServos">RC Servos</a></li>
       </ul>
     </div>
     <div>
-      <h4>Company</h4>
+      <h4 data-i18n="footCompany">Company</h4>
       <ul>
-        <li><a href="#custom">Wholesale</a></li>
-        <li><a href="#custom">Custom Build</a></li>
-        <li><a href="#custom">Bulk Quote</a></li>
+        <li><a href="#custom" data-i18n="linkWholesale">Wholesale</a></li>
+        <li><a href="#custom" data-i18n="navCustom">Custom Build</a></li>
+        <li><a href="#custom" data-i18n="linkBulk">Bulk Quote</a></li>
       </ul>
     </div>
     <div>
-      <h4>Support</h4>
+      <h4 data-i18n="footSupport">Support</h4>
       <ul>
         <li><a href="https://wa.me/8615732660330" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="mailto:505316892@qq.com">Email</a></li>
-        <li><a href="#custom">Order Inquiry</a></li>
+        <li><a href="#custom" data-i18n="linkOrder">Order Inquiry</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap foot-bottom">
-    <span>© <span id="year"></span> SkyHobby. All rights reserved.</span>
-    <span>Prices are in USD; contact us for stock and lead time.</span>
+    <span>© <span id="year"></span> SkyHobby. <span data-i18n="rights">All rights reserved.</span></span>
+    <span data-i18n="footNote">Prices are in USD; contact us for stock and lead time.</span>
   </div>
 </footer>
 
@@ -318,14 +321,176 @@
 <script>
 const WHATSAPP = "8615732660330";
 
+const LANGS = [
+  { code:"en", label:"English" },
+  { code:"ru", label:"Русский" },
+  { code:"es", label:"Español" },
+  { code:"pt", label:"Português" },
+  { code:"ar", label:"العربية" }
+];
+
+const I18N = {
+en:{
+  wholesale:"Wholesale & bulk orders welcome",
+  navDrones:"FPV Drones", navKits:"DIY Kits", navMotors:"Motors", navServos:"Servos", navCustom:"Custom Build", navShop:"Shop Now",
+  eyebrow:"FPV · RC · Ready to Build",
+  heroTitle:"FPV Drones, Motors & Servos for Your Next Build",
+  heroSub:"Complete FPV quads, replacement brushless motors and high-torque RC servos — sourced and ready to ship for racing, freestyle and fixed-wing setups.",
+  browse:"Browse Products", quote:"Request a Quote",
+  dronesT:"FPV Drones", dronesS:"Ready-to-fly and PNP FPV quads across micro, 2.5\", 3\", 3.5\" and 5\" sizes.",
+  kitsT:"DIY Learning Kits", kitsS:"Screw-free mini assembly drones for classroom teaching, youth training and beginner practice.",
+  motorsT:"Brushless Motors", motorsS:"Outrunner brushless motors for micro quads through long-range and fixed-wing.",
+  servosT:"RC Servos", servosS:"Digital and brushless servos from 15KG to 70KG, 180° / 270° / 360° options.",
+  why1T:"Whole Build, One Cart", why1S:"Drones, motors and servos picked to work together, so you can complete a FPV or RC setup in one order.",
+  why2T:"Bulk & Wholesale", why2S:"Motors and servos are listed at quantity-friendly pricing. Contact us for large-volume and tiered quotes.",
+  why3T:"Setup Support", why3S:"Compatibility, KV choice and servo torque advice are available before and after your order.",
+  ctaT:"Need a Custom Build or Bulk Quote?", ctaS:"Tell us your airframe, battery and flying style — we assemble, wire, tune and test the setup, or quote motors and servos by quantity.", ctaBtn:"Start an Inquiry",
+  tagline:"FPV drones, brushless motors and RC servos for pilots who want reliable, ready-to-build equipment.",
+  footShop:"Shop", footCompany:"Company", footSupport:"Support",
+  linkWholesale:"Wholesale", linkBulk:"Bulk Quote", linkOrder:"Order Inquiry",
+  rights:"All rights reserved.", footNote:"Prices are in USD; contact us for stock and lead time.",
+  catDrone:"FPV Drone", catKit:"DIY Learning Kit", catMotor:"Brushless Motor", catServo:"RC Servo",
+  view:"View →", contactPrice:"Contact for Price", from:"From", contact:"Contact", items:"items",
+  waInquire:"Inquire on WhatsApp", emailUs:"Email Us", fabChat:"Chat on WhatsApp",
+  cookieText:"We use analytics cookies to understand site traffic and improve our store. You can accept or decline.",
+  accept:"Accept", decline:"Decline",
+  waMsg:"Hi SkyHobby, I'm interested in: ", emailSubj:"Inquiry: ",
+  ctaWaMsg:"Hi SkyHobby, I'd like a custom build or bulk quote.",
+  fabMsg:"Hi SkyHobby, I'd like to ask about your FPV drones, motors and servos."
+},
+ru:{
+  wholesale:"Оптовые и массовые заказы приветствуются",
+  navDrones:"FPV дроны", navKits:"DIY наборы", navMotors:"Моторы", navServos:"Сервоприводы", navCustom:"Индивидуальная сборка", navShop:"Каталог",
+  eyebrow:"FPV · RC · Готово к сборке",
+  heroTitle:"FPV-дроны, моторы и сервоприводы для вашего проекта",
+  heroSub:"Готовые FPV-квадрокоптеры, запасные бесколлекторные моторы и сервоприводы высокого крутящего момента — под гонки, фристайл и самолёты.",
+  browse:"Смотреть товары", quote:"Запросить цену",
+  dronesT:"FPV дроны", dronesS:"Готовые к полёту и PNP-квадрокоптеры размеров micro, 2.5\", 3\", 3.5\" и 5\".",
+  kitsT:"Обучающие DIY-наборы", kitsS:"Мини-дроны для сборки без винтов: для занятий в классе, юниорских тренировок и новичков.",
+  motorsT:"Бесколлекторные моторы", motorsS:"Аутраннеры от мини-квадрокоптеров до дальнолётов и самолётов.",
+  servosT:"RC сервоприводы", servosS:"Цифровые и бесщеточные сервоприводы от 15 до 70 кг, варианты 180° / 270° / 360°.",
+  why1T:"Весь комплект в одном заказе", why1S:"Дроны, моторы и сервоприводы подобраны совместимыми — соберите сетап FPV или RC в одном заказе.",
+  why2T:"Опт и крупные партии", why2S:"Моторы и сервоприводы по ценам для количества. Крупные и поэтапные скидки — по запросу.",
+  why3T:"Помощь в настройке", why3S:"Подбор совместимости, KV и момента сервопривода — до и после заказа.",
+  ctaT:"Нужна индивидуальная сборка или оптовая цена?", ctaS:"Расскажите планер, АКБ и стиль полёта — соберём, настроим и протестируем сетап либо рассчитаем моторы и сервоприводы по количеству.", ctaBtn:"Начать запрос",
+  tagline:"FPV-дроны, бесколлекторные моторы и RC-сервоприводы для надёжной техники, готовой к сборке.",
+  footShop:"Каталог", footCompany:"Компания", footSupport:"Поддержка",
+  linkWholesale:"Опт", linkBulk:"Оптовый запрос", linkOrder:"Запрос по заказу",
+  rights:"Все права защищены.", footNote:"Цены в USD; наличие и сроки — по запросу.",
+  catDrone:"FPV дрон", catKit:"DIY набор", catMotor:"Бесколлекторный мотор", catServo:"RC сервопривод",
+  view:"Подробнее →", contactPrice:"Цена по запросу", from:"От", contact:"Запрос", items:"товаров",
+  waInquire:"Написать в WhatsApp", emailUs:"Написать на почту", fabChat:"Чат в WhatsApp",
+  cookieText:"Мы используем аналитические cookie для понимания трафика и улучшения магазина. Вы можете принять или отклонить.",
+  accept:"Принять", decline:"Отклонить",
+  waMsg:"Здравствуйте, SkyHobby, меня интересует: ", emailSubj:"Запрос: ",
+  ctaWaMsg:"Здравствуйте, SkyHobby, нужна индивидуальная сборка или оптовая цена.",
+  fabMsg:"Здравствуйте, SkyHobby, меня интересуют ваши FPV-дроны, моторы и сервоприводы."
+},
+es:{
+  wholesale:"Pedidos mayoristas y al por mayor bienvenidos",
+  navDrones:"Drones FPV", navKits:"Kits DIY", navMotors:"Motores", navServos:"Servos RC", navCustom:"Construcción personalizada", navShop:"Comprar",
+  eyebrow:"FPV · RC · Listo para construir",
+  heroTitle:"Drones FPV, motores y servos para tu próximo montaje",
+  heroSub:"Cuadricópteros FPV completos, motores brushless de repuesto y servos RC de alto par, listos para carreras, freestyle y ala fija.",
+  browse:"Ver productos", quote:"Pedir presupuesto",
+  dronesT:"Drones FPV", dronesS:"Cuadricópteros listos para volar y PNP en tamaños micro, 2.5\", 3\", 3.5\" y 5\".",
+  kitsT:"Kits DIY de aprendizaje", kitsS:"Mini drones de ensamblaje sin tornillos para clase, entrenamiento juvenil e iniciación.",
+  motorsT:"Motores brushless", motorsS:"Motores outrunner desde mini cuadros hasta largo alcance y ala fija.",
+  servosT:"Servos RC", servosS:"Servos digitales y brushless de 15KG a 70KG, opciones 180° / 270° / 360°.",
+  why1T:"Todo el kit en un pedido", why1S:"Drones, motores y servos compatibles entre sí, para completar tu setup FPV o RC en un solo pedido.",
+  why2T:"Venta al por mayor", why2S:"Motores y servos con precios por cantidad. Consulta por volúmenes y precios escalonados.",
+  why3T:"Asistencia de montaje", why3S:"Compatibilidad, elección de KV y par del servo, antes y después de tu pedido.",
+  ctaT:"¿Necesitas un montaje personalizado o un presupuesto al por mayor?", ctaS:"Indícanos el cuadro, la batería y tu estilo de vuelo: montamos, cableamos, ajustamos y probamos el setup, o presupuestamos motores y servos por cantidad.", ctaBtn:"Iniciar consulta",
+  tagline:"Drones FPV, motores brushless y servos RC para pilotos que buscan equipos fiables listos para construir.",
+  footShop:"Tienda", footCompany:"Empresa", footSupport:"Soporte",
+  linkWholesale:"Mayorista", linkBulk:"Presupuesto", linkOrder:"Consulta de pedido",
+  rights:"Todos los derechos reservados.", footNote:"Precios en USD; consulta stock y plazo de entrega.",
+  catDrone:"Drone FPV", catKit:"Kit DIY", catMotor:"Motor brushless", catServo:"Servo RC",
+  view:"Ver →", contactPrice:"Precio a consultar", from:"Desde", contact:"Consultar", items:"artículos",
+  waInquire:"Consultar por WhatsApp", emailUs:"Escríbenos por email", fabChat:"Chat en WhatsApp",
+  cookieText:"Usamos cookies de analítica para entender el tráfico y mejorar la tienda. Puedes aceptar o rechazar.",
+  accept:"Aceptar", decline:"Rechazar",
+  waMsg:"Hola SkyHobby, me interesa: ", emailSubj:"Consulta: ",
+  ctaWaMsg:"Hola SkyHobby, me gustaría un montaje personalizado o un presupuesto al por mayor.",
+  fabMsg:"Hola SkyHobby, quisiera consultar por sus drones FPV, motores y servos."
+},
+pt:{
+  wholesale:"Pedidos atacadistas e em grande quantidade bem-vindos",
+  navDrones:"Drones FPV", navKits:"Kits DIY", navMotors:"Motores", navServos:"Servos RC", navCustom:"Montagem personalizada", navShop:"Comprar",
+  eyebrow:"FPV · RC · Pronto para montar",
+  heroTitle:"Drones FPV, motores e servos para o seu próximo setup",
+  heroSub:"Quadricópteros FPV completos, motores brushless de reposição e servos RC de alto torque, prontos para corrida, freestyle e asa fixa.",
+  browse:"Ver produtos", quote:"Pedir orçamento",
+  dronesT:"Drones FPV", dronesS:"Quadricópteros prontos para voar e PNP nos tamanhos micro, 2.5\", 3\", 3.5\" e 5\".",
+  kitsT:"Kits DIY de aprendizagem", kitsS:"Mini drones de montagem sem parafusos para sala de aula, treinamento juvenil e iniciantes.",
+  motorsT:"Motores brushless", motorsS:"Motores outrunner de mini quadros até longo alcance e asa fixa.",
+  servosT:"Servos RC", servosS:"Servos digitais e brushless de 15KG a 70KG, opções 180° / 270° / 360°.",
+  why1T:"Todo o kit num pedido", why1S:"Drones, motores e servos compatíveis entre si, para montar seu setup FPV ou RC num único pedido.",
+  why2T:"Atacado e grandes lotes", why2S:"Motores e servos com preços por quantidade. Consulte volumes e preços escalonados.",
+  why3T:"Suporte de montagem", why3S:"Compatibilidade, escolha de KV e torque do servo, antes e depois do pedido.",
+  ctaT:"Precisa de montagem personalizada ou orçamento de atacado?", ctaS:"Conte-nos a aeronave, a bateria e o estilo de voo: montamos, ligamos, ajustamos e testamos o setup, ou orçamos motores e servos por quantidade.", ctaBtn:"Iniciar consulta",
+  tagline:"Drones FPV, motores brushless e servos RC para pilotos que querem equipamentos confiáveis e prontos para montar.",
+  footShop:"Loja", footCompany:"Empresa", footSupport:"Suporte",
+  linkWholesale:"Atacado", linkBulk:"Orçamento", linkOrder:"Consulta de pedido",
+  rights:"Todos os direitos reservados.", footNote:"Preços em USD; consulte estoque e prazo de entrega.",
+  catDrone:"Drone FPV", catKit:"Kit DIY", catMotor:"Motor brushless", catServo:"Servo RC",
+  view:"Ver →", contactPrice:"Preço sob consulta", from:"A partir de", contact:"Consultar", items:"itens",
+  waInquire:"Perguntar pelo WhatsApp", emailUs:"Fale por e-mail", fabChat:"Chat no WhatsApp",
+  cookieText:"Usamos cookies de análise para entender o tráfego e melhorar a loja. Você pode aceitar ou recusar.",
+  accept:"Aceitar", decline:"Recusar",
+  waMsg:"Olá SkyHobby, tenho interesse em: ", emailSubj:"Consulta: ",
+  ctaWaMsg:"Olá SkyHobby, gostaria de uma montagem personalizada ou orçamento de atacado.",
+  fabMsg:"Olá SkyHobby, gostaria de perguntar sobre seus drones FPV, motores e servos."
+},
+ar:{
+  wholesale:"مرحبًا بالطلبات بالجملة والكميات الكبيرة",
+  navDrones:"طائرات FPV", navKits:"مجموعات DIY", navMotors:"محركات", navServos:"أجهزة خدمة RC", navCustom:"تركيب مخصص", navShop:"تسوق الآن",
+  eyebrow:"FPV · RC · جاهز للتركيب",
+  heroTitle:"طائرات FPV ومحركات وأجهزة خدمة لمشروعك التالي",
+  heroSub:"كواد كليبتر FPV كاملة ومحركات brushless بديلة وأجهزة خدمة RC عالية العزم، جاهزة للسباقات والفري ستايل والطائرات ثابتة الجناح.",
+  browse:"تصفح المنتجات", quote:"اطلب عرض سعر",
+  dronesT:"طائرات FPV", dronesS:"كواد كليبتر جاهزة للطيران و PNP بمقاسات micro و2.5 و3 و3.5 و5 بوصة.",
+  kitsT:"مجموعات DIY تعليمية", kitsS:"طائرات مصغّرة تُجمَّع بدون براغي للتدريب الصفي والتدريب الشبابي والمبتدئين.",
+  motorsT:"محركات Brushless", motorsS:"محركات Outrunner من الكواد المصغرة حتى الطائرات بعيدة المدى وثابتة الجناح.",
+  servosT:"أجهزة خدمة RC", servosS:"أجهزة خدمة رقمية و brushless من 15 إلى 70 كجم، خيارات 180° / 270° / 360°.",
+  why1T:"كل المعدات في طلب واحد", why1S:"طائرات ومحركات وأجهزة خدمة متوافقة مع بعضها لتجهيز نظام FPV أو RC في طلب واحد.",
+  why2T:"البيع بالجملة", why2S:"محركات وأجهزة خدمة بأسعار مناسبة للكميات. تواصل معنا للكميات الكبيرة والعروض المتدرجة.",
+  why3T:"دعم التركيب", why3S:"المساعدة في التوافق واختيار KV وعزم جهاز الخدمة قبل وبعد الطلب.",
+  ctaT:"هل تحتاج تركيبًا مخصصًا أو عرض سعر بالجملة؟", ctaS:"أخبرنا بالهيكل والبطارية وأسلوب الطيران — نركّب ونوصّل ونضبط ونختبر النظام، أو نقدّم سعر المحركات وأجهزة الخدمة حسب الكمية.", ctaBtn:"ابدأ الاستفسار",
+  tagline:"طائرات FPV ومحركات brushless وأجهزة خدمة RC للطيارين الراغبين بمعدات موثوقة جاهزة للتركيب.",
+  footShop:"المتجر", footCompany:"الشركة", footSupport:"الدعم",
+  linkWholesale:"بالجملة", linkBulk:"عرض سعر", linkOrder:"استفسار عن الطلب",
+  rights:"جميع الحقوق محفوظة.", footNote:"الأسعار بالدولار الأمريكي؛ تواصل معنا للتحقق من المخزون ومدة التسليم.",
+  catDrone:"طائرة FPV", catKit:"مجموعة DIY", catMotor:"محرك brushless", catServo:"جهاز خدمة RC",
+  view:"عرض ←", contactPrice:"السعر عند الطلب", from:"ابتداءً من", contact:"تواصل", items:"عنصر",
+  waInquire:"استفسار عبر واتساب", emailUs:"راسلنا بالبريد", fabChat:"محادثة واتساب",
+  cookieText:"نستخدم ملفات تحليل الارتباطات لفهم حركة الزوار وتحسين المتجر. يمكنك الموافقة أو الرفض.",
+  accept:"موافقة", decline:"رفض",
+  waMsg:"مرحبًا SkyHobby، أنا مهتم بـ: ", emailSubj:"استفسار: ",
+  ctaWaMsg:"مرحبًا SkyHobby، أحتاج تركيبًا مخصصًا أو عرض سعر بالجملة.",
+  fabMsg:"مرحبًا SkyHobby، أود الاستفسار عن طائرات FPV والمحركات وأجهزة الخدمة لديكم."
+}
+};
+
+let lang = "en";
+function detectLang(){
+  let saved = null;
+  try{ saved = localStorage.getItem("sk_lang"); }catch(e){}
+  if(saved && LANGS.some(l => l.code === saved)) return saved;
+  const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+  if(["ru","es","pt","ar"].includes(nav)) return nav;
+  return "en";
+}
+function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+
 function gaEvent(name, params){ if(typeof gtag === 'function') gtag('event', name, params || {}); }
 
 // category meta
 const cats = {
-  drone:  { label: "FPV Drone",   grid: "grid-drone",  count: "count-drone"  },
-  kit:    { label: "DIY Learning Kit", grid: "grid-kit", count: "count-kit" },
-  motor:  { label: "Brushless Motor", grid: "grid-motor", count: "count-motor" },
-  servo:  { label: "RC Servo",    grid: "grid-servo",  count: "count-servo"  }
+  drone:  { labelKey: "catDrone",  grid: "grid-drone",  count: "count-drone"  },
+  kit:    { labelKey: "catKit",    grid: "grid-kit",    count: "count-kit"   },
+  motor:  { labelKey: "catMotor", grid: "grid-motor",  count: "count-motor" },
+  servo:  { labelKey: "catServo", grid: "grid-servo",  count: "count-servo"  }
 };
 
 // variants: [label, price USD] — prices shown are retail list (2x source unit price)
@@ -518,11 +683,11 @@ const products = [
 const fmt = n => "$" + n.toFixed(2);
 const fromPrice = p => Math.min(...p.variants.map(v => v[1]).filter(v => v != null));
 const priceHtml = p => p.contact
-  ? '<div class="price">Contact for Price</div>'
-  : `<div class="price"><small>From</small> ${fmt(fromPrice(p))}</div>`;
+  ? `<div class="price">${t("contactPrice")}</div>`
+  : `<div class="price"><small>${t("from")}</small> ${fmt(fromPrice(p))}</div>`;
 
 function waLink(name){
-  const text = encodeURIComponent("Hi SkyHobby, I'm interested in: " + name);
+  const text = encodeURIComponent(t("waMsg") + name);
   return "https://wa.me/" + WHATSAPP + "?text=" + text;
 }
 
@@ -530,48 +695,52 @@ function cardHTML(p){
   return `<article class="card" data-id="${p.id}">
     <div class="card-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
     <div class="card-body">
-      <span class="card-cat">${cats[p.cat].label}</span>
+      <span class="card-cat">${t(cats[p.cat].labelKey)}</span>
       <h3>${p.name}</h3>
       <div class="card-spec">${p.spec[0]}</div>
       <div class="card-foot">
         ${priceHtml(p)}
-        <span class="card-cta">View →</span>
+        <span class="card-cta">${t("view")}</span>
       </div>
     </div>
   </article>`;
 }
 
-for (const key of Object.keys(cats)){
-  const list = products.filter(p => p.cat === key);
-  document.getElementById(cats[key].grid).innerHTML = list.map(cardHTML).join("");
-  document.getElementById(cats[key].count).textContent = list.length + " items";
+function renderGrids(){
+  for (const key of Object.keys(cats)){
+    const list = products.filter(p => p.cat === key);
+    document.getElementById(cats[key].grid).innerHTML = list.map(cardHTML).join("");
+    document.getElementById(cats[key].count).textContent = list.length + " " + t("items");
+  }
 }
 
 // Modal
 const mask = document.getElementById("modalMask");
 const modalBox = document.getElementById("modalBox");
 
+let currentP = null;
 function openModal(p){
+  currentP = p;
   const variants = p.variants.map(v =>
-    `<div class="variant-row"><span>${v[0]}</span><span class="v-price">${v[1] == null ? "Contact" : fmt(v[1])}</span></div>`
+    `<div class="variant-row"><span>${v[0]}</span><span class="v-price">${v[1] == null ? t("contact") : fmt(v[1])}</span></div>`
   ).join("");
   modalBox.innerHTML = `
     <div class="modal-img"><img src="${p.img}" alt="${p.name}"></div>
     <div class="modal-body"><div class="inner">
-      <span class="card-cat">${cats[p.cat].label} · ${p.sku}</span>
+      <span class="card-cat">${t(cats[p.cat].labelKey)} · ${p.sku}</span>
       <h3>${p.name}</h3>
       <div class="modal-spec">${p.spec.map(s => "<div>• " + s + "</div>").join("")}</div>
       <div class="variant-table">${variants}</div>
       <div class="card-foot">${priceHtml(p)}</div>
       <div class="modal-actions">
-        <a class="btn btn-primary" href="${waLink(p.name)}" target="_blank" rel="noopener">Inquire on WhatsApp</a>
-        <a class="btn btn-ghost" href="mailto:505316892@qq.com?subject=${encodeURIComponent("Inquiry: " + p.name)}">Email Us</a>
+        <a class="btn btn-primary" href="${waLink(p.name)}" target="_blank" rel="noopener">${t("waInquire")}</a>
+        <a class="btn btn-ghost" href="mailto:505316892@qq.com?subject=${encodeURIComponent(t("emailSubj") + p.name)}">${t("emailUs")}</a>
       </div>
     </div></div>`;
-  gaEvent('view_product', {product_id:p.id, product_name:p.name, product_category:cats[p.cat].label, sku:p.sku});
+  gaEvent('view_product', {product_id:p.id, product_name:p.name, product_category:t(cats[p.cat].labelKey), sku:p.sku});
   modalBox.querySelectorAll('.modal-actions a').forEach(a=>{
     a.addEventListener('click', ()=>{
-      gaEvent('start_inquiry', {product_id:p.id, product_name:p.name, product_category:cats[p.cat].label, channel: a.href.startsWith('mailto:') ? 'email' : 'whatsapp'});
+      gaEvent('start_inquiry', {product_id:p.id, product_name:p.name, product_category:t(cats[p.cat].labelKey), channel: a.href.startsWith('mailto:') ? 'email' : 'whatsapp'});
     });
   });
   mask.classList.add("open");
@@ -604,20 +773,46 @@ const menu = document.getElementById("menu");
 burger.addEventListener("click", () => menu.classList.toggle("open"));
 menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
 
+function applyLang(){
+  lang = detectLang();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  const sel = document.getElementById("langSelect");
+  sel.innerHTML = LANGS.map(l => `<option value="${l.code}">${l.label}</option>`).join("");
+  sel.value = lang;
+  renderGrids();
+  if(currentP && mask.classList.contains("open")) openModal(currentP);
+  const cta = document.getElementById("ctaWa");
+  if(cta) cta.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t("ctaWaMsg"));
+  const fab = document.getElementById("waFab");
+  if(fab){
+    fab.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t("fabMsg"));
+    fab.setAttribute("aria-label", t("fabChat"));
+    const fabText = fab.querySelector(".wa-text");
+    if(fabText) fabText.textContent = t("fabChat");
+  }
+}
+document.getElementById("langSelect").addEventListener("change", e => {
+  try{ localStorage.setItem("sk_lang", e.target.value); }catch(err){}
+  applyLang();
+});
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyLang); else applyLang();
+
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 <a class="wa-fab" id="waFab" href="https://wa.me/8615732660330?text=Hi%20SkyHobby%2C%20I%27d%20like%20to%20ask%20about%20your%20FPV%20drones%2C%20motors%20and%20servos." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <span class="wa-chip">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    <span class="wa-text">Chat on WhatsApp</span>
+    <span class="wa-text" data-i18n="fabChat">Chat on WhatsApp</span>
   </span>
 </a>
 
 <div id="cookie-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:100;background:#111820;color:#fff;padding:16px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.18)">
-  <p style="margin:0;flex:1;min-width:240px;font-size:14px;line-height:1.5">We use analytics cookies to understand site traffic and improve our store. You can accept or decline.</p>
-  <button id="cookie-accept" style="background:#25D366;color:#fff;border:0;border-radius:980px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer">Accept</button>
-  <button id="cookie-decline" style="background:transparent;color:#fff;border:1px solid #555;border-radius:980px;padding:10px 20px;font-size:14px;font-weight:500;cursor:pointer">Decline</button>
+  <p style="margin:0;flex:1;min-width:240px;font-size:14px;line-height:1.5" data-i18n="cookieText">We use analytics cookies to understand site traffic and improve our store. You can accept or decline.</p>
+  <button id="cookie-accept" style="background:#25D366;color:#fff;border:0;border-radius:980px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer" data-i18n="accept">Accept</button>
+  <button id="cookie-decline" style="background:transparent;color:#fff;border:1px solid #555;border-radius:980px;padding:10px 20px;font-size:14px;font-weight:500;cursor:pointer" data-i18n="decline">Decline</button>
 </div>
 <script>
 (function(){
