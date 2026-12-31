@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SkyHobby — FPV Drones, Brushless Motors &amp; RC Servos</title>
 <meta name="description" content="SkyHobby supplies FPV racing drones, brushless motors and RC servos for FPV builds. Browse ready-to-fly quads, replacement motors and high-torque servos.">
+<link rel="canonical" href="https://wangyaguang2016.github.io/skyhobby-store/">
+<meta name="theme-color" content="#0071e3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230071e3'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='3' fill='white'/%3E%3Cpath d='M32 29 17 16M32 29 47 16M32 35 17 48M32 35 47 48' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SkyHobby">
+<meta property="og:title" content="SkyHobby — FPV Drones, Brushless Motors & RC Servos">
+<meta property="og:description" content="SkyHobby supplies FPV racing drones, brushless motors and RC servos for FPV builds. Browse ready-to-fly quads, replacement motors and high-torque servos.">
+<meta property="og:url" content="https://wangyaguang2016.github.io/skyhobby-store/">
+<meta property="og:image" content="https://wangyaguang2016.github.io/skyhobby-store/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SkyHobby — FPV Drones, Brushless Motors & RC Servos">
+<meta name="twitter:description" content="FPV racing drones, brushless motors and RC servos for FPV builds.">
+<meta name="twitter:image" content="https://wangyaguang2016.github.io/skyhobby-store/assets/og-cover.jpg">
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9WLNR2FPD6"></script>
 <script>
@@ -559,6 +572,8 @@ document.addEventListener("click", e=>{
   if(!a) return;
   if(a.href.includes("wa.me")) gaEvent('contact_click', {channel:'whatsapp'});
   else if(a.href.startsWith("mailto:")) gaEvent('contact_click', {channel:'email'});
+  else if(a.getAttribute("href") && a.getAttribute("href").startsWith("#"))
+    gaEvent('nav_click', {link_text: a.textContent.trim(), link_href: a.getAttribute("href")});
 });
 document.getElementById("modalClose").addEventListener("click", closeModal);
 mask.addEventListener("click", e => { if (e.target === mask) closeModal(); });
