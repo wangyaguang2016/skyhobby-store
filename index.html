@@ -49,14 +49,17 @@
   img,svg{display:block;max-width:100%}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
 
+  /* Sticky top group (contact strip + header) */
+  .top-group{position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.16)}
   /* Contact strip */
-  .contact-strip{background:#111820;color:#e6edf3;font-size:13.5px}
-  .contact-strip .wrap{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:9px 22px}
+  .contact-strip{background:#111820;color:#e6edf3;font-size:14px}
+  .contact-strip .wrap{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:10px 22px}
+  .contact-strip a{font-weight:700;color:#fff}
   .contact-strip a:hover{color:var(--accent)}
   .contact-strip b{color:#fff}
 
   /* Header */
-  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  header{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
   .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:.3px}
   .logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#2563eb);display:grid;place-items:center}
@@ -167,6 +170,7 @@
 </head>
 <body>
 
+<div class="top-group">
 <div class="contact-strip">
   <div class="wrap">
     <span>WhatsApp: <b><a href="https://wa.me/8615732660330" target="_blank" rel="noopener">+86 157 3266 0330</a></b></span>
@@ -201,6 +205,7 @@
     </div>
   </div>
 </header>
+</div>
 
 <main id="top">
   <section class="hero">
