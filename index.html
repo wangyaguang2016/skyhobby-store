@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SkyHobby — FPV Drones, Brushless Motors &amp; RC Servos</title>
-<meta name="description" content="SkyHobby supplies FPV racing drones, brushless motors and RC servos for FPV builds. Browse ready-to-fly quads, replacement motors and high-torque servos.">
+<meta name="description" content="SkyHobby supplies wholesale FPV racing drones, brushless outrunner motors and high-torque RC servos to importers, distributors and retail brands, with samples, bulk pricing and OEM/ODM support.">
 <link rel="canonical" href="https://wangyaguang2016.github.io/skyhobby-store/">
 <meta name="theme-color" content="#0071e3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230071e3'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='3' fill='white'/%3E%3Cpath d='M32 29 17 16M32 29 47 16M32 35 17 48M32 35 47 48' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SkyHobby">
 <meta property="og:title" content="SkyHobby — FPV Drones, Brushless Motors & RC Servos">
-<meta property="og:description" content="SkyHobby supplies FPV racing drones, brushless motors and RC servos for FPV builds. Browse ready-to-fly quads, replacement motors and high-torque servos.">
+<meta property="og:description" content="Wholesale FPV drones, brushless motors and RC servos for brands and distributors, with samples, bulk pricing and OEM/ODM support.">
 <meta property="og:url" content="https://wangyaguang2016.github.io/skyhobby-store/">
 <meta property="og:image" content="https://wangyaguang2016.github.io/skyhobby-store/assets/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -124,7 +124,28 @@
   .fac-stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
   .fac-stats span{background:#fff;border:1px solid var(--line);border-radius:980px;padding:8px 16px;font-size:13.5px;color:var(--muted)}
   .fac-cta{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  @media(max-width:900px){.fac-grid{grid-template-columns:repeat(2,1fr)}}
+  /* About / Terms / FAQ */
+  .about{padding:44px 0}
+  .about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+  .about-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
+  .about-card h2{font-size:26px;font-weight:800;letter-spacing:-.3px;margin-bottom:12px}
+  .about-card p{color:var(--muted);font-size:15px;margin-bottom:10px}
+  .about-card p:last-child{margin-bottom:0}
+  .about-facts{display:grid;gap:14px;align-content:start}
+  .fact-row{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .fact-row .k{font-weight:700;min-width:92px;flex:none}
+  .fact-row .v{color:var(--muted);font-size:14px}
+  .terms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .term-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px}
+  .term-card h3{font-size:16px;margin-bottom:8px}
+  .term-card p{color:var(--muted);font-size:13.5px;line-height:1.55}
+  .faq{display:grid;gap:12px;max-width:840px;margin:0 auto}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .faq-item h3{font-size:15.5px;margin-bottom:6px}
+  .faq-item p{color:var(--muted);font-size:14px}
+  .foot-company{margin-top:12px!important;font-weight:600;color:var(--text)!important}
+  .foot-addr{margin-top:6px!important;font-size:13px!important;line-height:1.55}
+  @media(max-width:900px){.fac-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr}.terms{grid-template-columns:1fr}}
   @media(max-width:600px){.fac-grid{grid-template-columns:1fr}}
   .cta{background:linear-gradient(135deg,#16283a,#10151d);border-radius:22px;padding:46px 30px;text-align:center;color:#fff;margin:30px 0}
   .cta h2{font-size:28px;margin-bottom:12px}
@@ -211,6 +232,8 @@
       <a href="#kits" data-i18n="navKits">DIY Kits</a>
       <a href="#motors" data-i18n="navMotors">Motors</a>
       <a href="#servos" data-i18n="navServos">Servos</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
       <a href="#custom" data-i18n="navCustom">Custom Build</a>
     </nav>
     <div class="nav-cta">
@@ -227,9 +250,9 @@
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow" data-i18n="eyebrow">FPV · RC · Ready to Build</span>
-      <h1 data-i18n="heroTitle">FPV Drones, Motors &amp; Servos for Your Next Build</h1>
-      <p data-i18n="heroSub">Complete FPV quads, replacement brushless motors and high-torque RC servos — sourced and ready to ship for racing, freestyle and fixed-wing setups.</p>
+      <span class="eyebrow" data-i18n="eyebrow">Wholesale · OEM/ODM · FPV &amp; RC Supply</span>
+      <h1 data-i18n="heroTitle">FPV Drones, Motors &amp; Servos — Wholesale for Brands and Distributors</h1>
+      <p data-i18n="heroSub">SkyHobby supplies ready-to-fly FPV quads, brushless outrunner motors and high-torque RC servos to importers, distributors and retail brands — with bulk pricing, samples and private-label support.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#drones" data-i18n="browse">Browse Products</a>
         <a class="btn btn-ghost" href="#custom" data-i18n="quote">Request a Quote</a>
@@ -285,6 +308,52 @@
     </div>
   </section>
 
+  <section class="about" id="about" style="scroll-margin-top:84px">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-card">
+          <h2 data-i18n="aboutTitle">About SkyHobby</h2>
+          <p data-i18n="aboutLead">SkyHobby is the online brand of Ge'ao Trading, based in Langfang, Hebei, China. We focus on FPV drones, brushless motors, RC servos and DIY learning kits, and supply overseas importers, distributors and retail brands with bulk orders, samples and OEM/ODM customization.</p>
+          <p data-i18n="aboutBody">We check compatibility before dispatch, quote by quantity, and keep direct contact from sample to bulk shipment. Our range covers micro to 5" FPV quads, outrunner motors across multiple KV values, and digital and brushless servos from 15KG to 70KG.</p>
+        </div>
+        <div class="about-facts">
+          <div class="fact-row"><span class="k" data-i18n="factCompany">Company</span><span class="v">Ge'ao Trading (Guangyang, Langfang)</span></div>
+          <div class="fact-row"><span class="k" data-i18n="factLocation">Location</span><span class="v">No. 6-A, Building 10, Desheng Road, Guangyang District, Langfang, Hebei, China</span></div>
+          <div class="fact-row"><span class="k" data-i18n="factMarket">Markets</span><span class="v" data-i18n="factMarketV">Overseas importers, distributors and retail brands</span></div>
+          <div class="fact-row"><span class="k" data-i18n="factRange">Product Range</span><span class="v" data-i18n="factRangeV">FPV drones, brushless motors, RC servos, DIY kits</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="terms" style="scroll-margin-top:84px">
+    <div class="sec-head">
+      <div><h2 data-i18n="termsT">Business Terms</h2><p data-i18n="termsS">Order, payment and shipping basics for wholesale buyers.</p></div>
+    </div>
+    <div class="terms">
+      <div class="term-card"><h3 data-i18n="term1T">MOQ</h3><p data-i18n="term1S">Bulk MOQ is 100 pcs per order. Smaller trial quantities can be discussed case by case.</p></div>
+      <div class="term-card"><h3 data-i18n="term2T">Samples</h3><p data-i18n="term2S">Sample orders are accepted before bulk. Sample price, sample fee and freight are confirmed per product before dispatch.</p></div>
+      <div class="term-card"><h3 data-i18n="term3T">Payment</h3><p data-i18n="term3S">We accept payment through XTransfer. Payment details are shared with the formal quotation.</p></div>
+      <div class="term-card"><h3 data-i18n="term4T">Shipping</h3><p data-i18n="term4S">Orders ship by express courier, air freight or sea freight. Incoterms and lead time are confirmed per order by quantity and destination.</p></div>
+      <div class="term-card"><h3 data-i18n="term5T">Quality Check</h3><p data-i18n="term5S">Products are inspected before shipment, and compatibility is checked against your configuration.</p></div>
+      <div class="term-card"><h3 data-i18n="term6T">After-sales</h3><p data-i18n="term6S">Contact us with your order details for warranty and after-sales terms specific to that order.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="faq" style="scroll-margin-top:84px">
+    <div class="sec-head" style="justify-content:center;text-align:center">
+      <div><h2 data-i18n="faqT">Frequently Asked Questions</h2><p data-i18n="faqS">Quick answers for wholesale and custom-order buyers.</p></div>
+    </div>
+    <div class="faq">
+      <div class="faq-item"><h3 data-i18n="faq1Q">What is your MOQ?</h3><p data-i18n="faq1A">Bulk MOQ is 100 pcs. Samples are available before a bulk order; smaller trial quantities can be discussed on request.</p></div>
+      <div class="faq-item"><h3 data-i18n="faq2Q">Can I order a sample first?</h3><p data-i18n="faq2A">Yes. Sample orders are accepted. Sample price, sample fee and freight are confirmed per product before dispatch.</p></div>
+      <div class="faq-item"><h3 data-i18n="faq3Q">What payment methods do you accept?</h3><p data-i18n="faq3A">We accept payment through XTransfer. Payment details are provided with the formal quotation.</p></div>
+      <div class="faq-item"><h3 data-i18n="faq4Q">How are orders shipped?</h3><p data-i18n="faq4A">By express courier, air freight or sea freight. Incoterms, shipping method and lead time are confirmed per order based on quantity and destination.</p></div>
+      <div class="faq-item"><h3 data-i18n="faq5Q">Do you support OEM/ODM?</h3><p data-i18n="faq5A">Yes. Private label, custom configuration and packaging support are available; see the OEM/ODM section below.</p></div>
+      <div class="faq-item"><h3 data-i18n="faq6Q">How do I request a quote?</h3><p data-i18n="faq6A">Send the product model(s), quantity and destination by WhatsApp or email. We reply with stock, price, sample and lead-time options.</p></div>
+    </div>
+  </section>
+
   <section class="wrap" id="custom">
     <div class="cta">
       <h2 data-i18n="ctaT">Need a Custom Build or Bulk Quote?</h2>
@@ -337,7 +406,9 @@
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <a class="logo" href="#top"><span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="2.2"/><path d="M12 9.5 5 4M12 9.5 19 4M12 14.5 5 20M12 14.5 19 20"/></svg></span><span>Sky<b>Hobby</b></span></a>
-      <p data-i18n="tagline">FPV drones, brushless motors and RC servos for pilots who want reliable, ready-to-build equipment.</p>
+      <p data-i18n="tagline">Wholesale FPV drones, brushless motors and RC servos for importers, distributors and retail brands, with samples and OEM/ODM support.</p>
+      <p class="foot-company">Ge'ao Trading (Guangyang, Langfang, Hebei, China)</p>
+      <p class="foot-addr">No. 6-A, Building 10, Desheng Road, Guangyang District, Langfang, Hebei, China</p>
     </div>
     <div>
       <h4 data-i18n="footShop">Shop</h4>
@@ -351,9 +422,10 @@
     <div>
       <h4 data-i18n="footCompany">Company</h4>
       <ul>
+        <li><a href="#about" data-i18n="footAbout">About Us</a></li>
+        <li><a href="#terms" data-i18n="footTerms">Business Terms</a></li>
+        <li><a href="#faq" data-i18n="footFaq">FAQ</a></li>
         <li><a href="#custom" data-i18n="linkWholesale">Wholesale</a></li>
-        <li><a href="#custom" data-i18n="navCustom">Custom Build</a></li>
-        <li><a href="#custom" data-i18n="linkBulk">Bulk Quote</a></li>
         <li><a href="#factory" data-i18n="linkFac">OEM/ODM</a></li>
       </ul>
     </div>
@@ -395,9 +467,9 @@ const I18N = {
 en:{
   wholesale:"Wholesale & bulk orders welcome",
   navDrones:"FPV Drones", navKits:"DIY Kits", navMotors:"Motors", navServos:"Servos", navCustom:"Custom Build", navShop:"Shop Now",
-  eyebrow:"FPV · RC · Ready to Build",
-  heroTitle:"FPV Drones, Motors & Servos for Your Next Build",
-  heroSub:"Complete FPV quads, replacement brushless motors and high-torque RC servos — sourced and ready to ship for racing, freestyle and fixed-wing setups.",
+  eyebrow:"Wholesale · OEM/ODM · FPV & RC Supply",
+  heroTitle:"FPV Drones, Motors & Servos — Wholesale for Brands and Distributors",
+  heroSub:"SkyHobby supplies ready-to-fly FPV quads, brushless outrunner motors and high-torque RC servos to importers, distributors and retail brands — with bulk pricing, samples and private-label support.",
   browse:"Browse Products", quote:"Request a Quote",
   dronesT:"FPV Drones", dronesS:"Ready-to-fly and PNP FPV quads across micro, 2.5\", 3\", 3.5\" and 5\" sizes.",
   kitsT:"DIY Learning Kits", kitsS:"Screw-free mini assembly drones for classroom teaching, youth training and beginner practice.",
@@ -407,7 +479,7 @@ en:{
   why2T:"Bulk & Wholesale", why2S:"Motors and servos are listed at quantity-friendly pricing. Contact us for large-volume and tiered quotes.",
   why3T:"Setup Support", why3S:"Compatibility, KV choice and servo torque advice are available before and after your order.",
   ctaT:"Need a Custom Build or Bulk Quote?", ctaS:"Tell us your airframe, battery and flying style — we assemble, wire, tune and test the setup, or quote motors and servos by quantity.", ctaBtn:"Start an Inquiry",
-  tagline:"FPV drones, brushless motors and RC servos for pilots who want reliable, ready-to-build equipment.",
+  tagline:"Wholesale FPV drones, brushless motors and RC servos for importers, distributors and retail brands, with samples and OEM/ODM support.",
   footShop:"Shop", footCompany:"Company", footSupport:"Support",
   linkWholesale:"Wholesale", linkBulk:"Bulk Quote", linkOrder:"Order Inquiry",
   rights:"All rights reserved.", footNote:"Prices are in USD; contact us for stock and lead time.",
@@ -426,7 +498,29 @@ en:{
   facC3T:"Firmware & App", facC3S:"Pre-flashed firmware, app or platform adaptation, parameter tuning and custom feature setup for your product line.",
   facC4T:"Packaging & Docs", facC4S:"Box design, user manual, labels and a market-oriented version; certification options discussed for your target market.",
   facS1:"Sample-first", facS2:"MOQ-friendly", facS3:"QC before shipment", facS4:"Direct factory contact",
-  facBtn:"Discuss your OEM/ODM project", facMail:"Email Us", linkFac:"OEM/ODM"
+  facBtn:"Discuss your OEM/ODM project", facMail:"Email Us", linkFac:"OEM/ODM",
+  navAbout:"About", navFaq:"FAQ",
+  aboutTitle:"About SkyHobby",
+  aboutLead:"SkyHobby is the online brand of Ge'ao Trading, based in Langfang, Hebei, China. We focus on FPV drones, brushless motors, RC servos and DIY learning kits, and supply overseas importers, distributors and retail brands with bulk orders, samples and OEM/ODM customization.",
+  aboutBody:"We check compatibility before dispatch, quote by quantity, and keep direct contact from sample to bulk shipment. Our range covers micro to 5\" FPV quads, outrunner motors across multiple KV values, and digital and brushless servos from 15KG to 70KG.",
+  factCompany:"Company", factLocation:"Location", factMarket:"Markets", factRange:"Product Range",
+  factMarketV:"Overseas importers, distributors and retail brands",
+  factRangeV:"FPV drones, brushless motors, RC servos, DIY kits",
+  termsT:"Business Terms", termsS:"Order, payment and shipping basics for wholesale buyers.",
+  term1T:"MOQ", term1S:"Bulk MOQ is 100 pcs per order. Smaller trial quantities can be discussed case by case.",
+  term2T:"Samples", term2S:"Sample orders are accepted before bulk. Sample price, sample fee and freight are confirmed per product before dispatch.",
+  term3T:"Payment", term3S:"We accept payment through XTransfer. Payment details are shared with the formal quotation.",
+  term4T:"Shipping", term4S:"Orders ship by express courier, air freight or sea freight. Incoterms and lead time are confirmed per order by quantity and destination.",
+  term5T:"Quality Check", term5S:"Products are inspected before shipment, and compatibility is checked against your configuration.",
+  term6T:"After-sales", term6S:"Contact us with your order details for warranty and after-sales terms specific to that order.",
+  faqT:"Frequently Asked Questions", faqS:"Quick answers for wholesale and custom-order buyers.",
+  faq1Q:"What is your MOQ?", faq1A:"Bulk MOQ is 100 pcs. Samples are available before a bulk order; smaller trial quantities can be discussed on request.",
+  faq2Q:"Can I order a sample first?", faq2A:"Yes. Sample orders are accepted. Sample price, sample fee and freight are confirmed per product before dispatch.",
+  faq3Q:"What payment methods do you accept?", faq3A:"We accept payment through XTransfer. Payment details are provided with the formal quotation.",
+  faq4Q:"How are orders shipped?", faq4A:"By express courier, air freight or sea freight. Incoterms, shipping method and lead time are confirmed per order based on quantity and destination.",
+  faq5Q:"Do you support OEM/ODM?", faq5A:"Yes. Private label, custom configuration and packaging support are available; see the OEM/ODM section below.",
+  faq6Q:"How do I request a quote?", faq6A:"Send the product model(s), quantity and destination by WhatsApp or email. We reply with stock, price, sample and lead-time options.",
+  footAbout:"About Us", footTerms:"Business Terms", footFaq:"FAQ"
 },
 ru:{
   wholesale:"Оптовые и массовые заказы приветствуются",
