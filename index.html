@@ -937,9 +937,19 @@ document.body.addEventListener("click", e => {
 document.addEventListener("click", e=>{
   const a = e.target.closest("a[href]");
   if(!a) return;
-  if(a.href.includes("wa.me")) gaEvent('contact_click', {channel:'whatsapp'});
-  else if(a.href.startsWith("mailto:")) gaEvent('contact_click', {channel:'email'});
-  else if(a.getAttribute("href") && a.getAttribute("href").startsWith("#"))
+  const isWa = a.href.includes("wa.me"), isMail = a.href.startsWith("mailto:");
+  if(isWa || isMail){
+    const channel = isMail ? 'email' : 'whatsapp';
+    let location = 'other';
+    if(a.closest('.contact-strip')) location='contact_strip';
+    else if(a.closest('.cta')) location='cta';
+    else if(a.closest('.wa-fab')) location='fab';
+    else if(a.closest('footer')) location='footer';
+    gaEvent('contact_click', {channel, location});
+    if(!a.closest('.modal-actions')) gaEvent('start_inquiry', {channel, location, product_id:'', product_name:'', product_category:''});
+    return;
+  }
+  if(a.getAttribute("href") && a.getAttribute("href").startsWith("#"))
     gaEvent('nav_click', {link_text: a.textContent.trim(), link_href: a.getAttribute("href")});
 });
 document.getElementById("modalClose").addEventListener("click", closeModal);
