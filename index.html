@@ -816,13 +816,28 @@ function openModal(p){
   mask.classList.add("open");
   document.body.style.overflow = "hidden";
 }
-function closeModal(){ mask.classList.remove("open"); document.body.style.overflow = ""; }
+function syncHash(p){
+  const h = p ? "#/p/" + p.id : "#/";
+  if (location.hash !== h) history.replaceState(null, "", h);
+}
+function openProduct(p){ openModal(p); syncHash(p); }
+function closeModal(){ mask.classList.remove("open"); document.body.style.overflow = ""; syncHash(null); }
+
+window.addEventListener("hashchange", ()=>{
+  const m = location.hash.match(/^#\/p\/(.+)$/);
+  if (m){
+    const p = products.find(x => x.id === m[1]);
+    if (p) openModal(p);
+  } else if (currentP && mask.classList.contains("open")){
+    closeModal();
+  }
+});
 
 document.body.addEventListener("click", e => {
   const card = e.target.closest(".card");
   if (card){
     const p = products.find(x => x.id === card.dataset.id);
-    if (p) openModal(p);
+    if (p) openProduct(p);
   }
 });
 document.addEventListener("click", e=>{
@@ -867,7 +882,13 @@ document.getElementById("langSelect").addEventListener("change", e => {
   try{ localStorage.setItem("sk_lang", e.target.value); }catch(err){}
   applyLang();
 });
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyLang); else applyLang();
+function initFromHash(){
+  const m = location.hash.match(/^#\/p\/(.+)$/);
+  if (m){ const p = products.find(x => x.id === m[1]); if (p) openModal(p); }
+}
+if (document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', ()=>{ applyLang(); initFromHash(); });
+} else { applyLang(); initFromHash(); }
 
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
