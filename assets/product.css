@@ -80,6 +80,7 @@ footer{border-top:1px solid var(--line);background:#fff;margin-top:30px}
 .wa-fab{position:fixed;right:22px;bottom:22px;z-index:90}
 .wa-fab .wa-chip{display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;border-radius:30px;padding:12px 18px;font-weight:600;font-size:14.5px;box-shadow:0 10px 26px rgba(37,211,102,.42)}
 .wa-fab svg{width:25px;height:25px;fill:#fff;flex:none}
+body.cookie-open .wa-fab{bottom:118px}
 
 @media(max-width:860px){
   .pdp{grid-template-columns:1fr;gap:20px}
@@ -89,4 +90,5 @@ footer{border-top:1px solid var(--line);background:#fff;margin-top:30px}
 @media(max-width:520px){
   .rel-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr}
+  body.cookie-open .wa-fab{bottom:122px}
 }

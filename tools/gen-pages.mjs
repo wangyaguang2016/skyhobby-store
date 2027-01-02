@@ -50,7 +50,11 @@ const today = new Date().toISOString().slice(0, 10);
 const fullDesc = (p) => `${p.name} (SKU ${p.sku}) — ${p.spec[0]}. ${CAT[p.cat].label} supplied wholesale by SkyHobby, with samples, bulk pricing and OEM/ODM support. Contact us for stock and lead time.`;
 const metaDesc = (p) => {
   const d = fullDesc(p);
-  return d.length > 160 ? d.slice(0, 157).trim() + "..." : d;
+  if (d.length <= 160) return d;
+  let cut = d.slice(0, 160);
+  const lastSpace = cut.lastIndexOf(" ");
+  if (lastSpace > 100) cut = cut.slice(0, lastSpace);
+  return cut.trimEnd() + "...";
 };
 
 const waHref = (p) => `https://wa.me/${WA}?text=${encodeURIComponent("Hi SkyHobby, I'm interested in: " + p.name)}`;
@@ -88,7 +92,7 @@ function page(p) {
 
   const related = relatedFor(p).map((r) => `
         <a class="rel-card" href="${r.id}.html">
-          <img src="../${r.img}" alt="${esc(r.name)}" loading="lazy">
+          <img src="../${r.img}" alt="${esc(r.name)}" loading="lazy" width="400" height="400">
           <div class="rel-body">
             <div class="rel-cat">${esc(CAT[r.cat].label)}</div>
             <h3>${esc(r.name)}</h3>
@@ -161,7 +165,14 @@ function page(p) {
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted',wait_for_update:500});
+  (function(){
+    try{
+      var c = localStorage.getItem('ga_consent');
+      if(c === 'granted') gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+      else if(c === 'denied') gtag('consent','update',{analytics_storage:'denied'});
+    }catch(e){}
+  })();
   gtag('js', new Date());
   gtag('config','${GA}', { send_page_view: true });
   gtag('event','view_product',{product_id:'${p.id}',product_name:'${esc(p.name)}',product_category:'${esc(c.label)}',sku:'${esc(p.sku)}'});
@@ -199,7 +210,7 @@ function page(p) {
   </nav>
 
   <section class="pdp">
-    <div class="pdp-img"><img src="../${p.img}" alt="${esc(p.name)}"></div>
+    <div class="pdp-img"><img src="../${p.img}" alt="${esc(p.name)}" width="640" height="640"></div>
     <div class="pdp-info">
       <span class="pdp-cat"><span>${esc(c.label)}</span><span class="sku">SKU ${esc(p.sku)}</span></span>
       <h1>${esc(p.name)}</h1>
@@ -250,6 +261,7 @@ function page(p) {
         <li><a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="mailto:${EMAIL}">Email</a></li>
         <li><a href="../#custom">Order Inquiry</a></li>
+        <li><a href="../#privacy">Privacy Policy</a></li>
       </ul>
     </div>
   </div>
@@ -258,6 +270,30 @@ function page(p) {
     <span>Prices are in USD; contact us for stock and lead time.</span>
   </div>
 </footer>
+
+<div id="cookie-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:100;background:#111820;color:#fff;padding:16px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.18)">
+  <p style="margin:0;flex:1;min-width:240px;font-size:14px;line-height:1.5">We use analytics cookies to understand site traffic and improve our store. You can accept or decline.</p>
+  <button id="cookie-accept" style="background:#25D366;color:#fff;border:0;border-radius:980px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer">Accept</button>
+  <button id="cookie-decline" style="background:transparent;color:#fff;border:1px solid #555;border-radius:980px;padding:10px 20px;font-size:14px;font-weight:500;cursor:pointer">Decline</button>
+</div>
+<script>
+(function(){
+  var bar = document.getElementById('cookie-bar');
+  function hide(){ bar.style.display = 'none'; document.body.classList.remove('cookie-open'); }
+  function set(choice){
+    try{ localStorage.setItem('ga_consent', choice); }catch(e){}
+    gtag('consent','update', choice==='granted'
+      ? {ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}
+      : {analytics_storage:'denied'});
+    hide();
+  }
+  var stored = null;
+  try{ stored = localStorage.getItem('ga_consent'); }catch(e){}
+  if(stored){ hide(); } else { document.body.classList.add('cookie-open'); }
+  document.getElementById('cookie-accept').addEventListener('click', function(){ set('granted'); });
+  document.getElementById('cookie-decline').addEventListener('click', function(){ set('denied'); });
+})();
+</script>
 
 </body>
 </html>`;

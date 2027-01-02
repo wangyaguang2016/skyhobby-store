@@ -25,7 +25,14 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted',wait_for_update:500});
+  (function(){
+    try{
+      var c = localStorage.getItem('ga_consent');
+      if(c === 'granted') gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+      else if(c === 'denied') gtag('consent','update',{analytics_storage:'denied'});
+    }catch(e){}
+  })();
   gtag('js', new Date());
   gtag('config','G-9WLNR2FPD6', { send_page_view: true });
   gtag('event','view_product',{product_id:'m-d3548',product_name:'D3548 Motor 790/900/1100KV',product_category:'Brushless Motor',sku:'DYS788'});
@@ -63,7 +70,7 @@
   </nav>
 
   <section class="pdp">
-    <div class="pdp-img"><img src="../assets/products/m-d3548.jpg" alt="D3548 Motor 790/900/1100KV"></div>
+    <div class="pdp-img"><img src="../assets/products/m-d3548.jpg" alt="D3548 Motor 790/900/1100KV" width="640" height="640"></div>
     <div class="pdp-info">
       <span class="pdp-cat"><span>Brushless Motor</span><span class="sku">SKU DYS788</span></span>
       <h1>D3548 Motor 790/900/1100KV</h1>
@@ -91,7 +98,7 @@
       <h2>Related Brushless Motors</h2>
       <div class="rel-grid">
         <a class="rel-card" href="m-x2807.html">
-          <img src="../assets/products/m-x2807.jpg" alt="X2807 Outrunner Motor 1300/1500/1700KV" loading="lazy">
+          <img src="../assets/products/m-x2807.jpg" alt="X2807 Outrunner Motor 1300/1500/1700KV" loading="lazy" width="400" height="400">
           <div class="rel-body">
             <div class="rel-cat">Brushless Motor</div>
             <h3>X2807 Outrunner Motor 1300/1500/1700KV</h3>
@@ -99,7 +106,7 @@
           </div>
         </a>
         <a class="rel-card" href="m-a2807.html">
-          <img src="../assets/products/m-a2807.jpg" alt="A2807 Outrunner Motor 1300/1500/1700KV" loading="lazy">
+          <img src="../assets/products/m-a2807.jpg" alt="A2807 Outrunner Motor 1300/1500/1700KV" loading="lazy" width="400" height="400">
           <div class="rel-body">
             <div class="rel-cat">Brushless Motor</div>
             <h3>A2807 Outrunner Motor 1300/1500/1700KV</h3>
@@ -107,7 +114,7 @@
           </div>
         </a>
         <a class="rel-card" href="m-x2810.html">
-          <img src="../assets/products/m-x2810.jpg" alt="X2810 Outrunner Motor 900/1100/1300KV" loading="lazy">
+          <img src="../assets/products/m-x2810.jpg" alt="X2810 Outrunner Motor 900/1100/1300KV" loading="lazy" width="400" height="400">
           <div class="rel-body">
             <div class="rel-cat">Brushless Motor</div>
             <h3>X2810 Outrunner Motor 900/1100/1300KV</h3>
@@ -147,6 +154,7 @@
         <li><a href="https://wa.me/8615732660330" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="mailto:505316892@qq.com">Email</a></li>
         <li><a href="../#custom">Order Inquiry</a></li>
+        <li><a href="../#privacy">Privacy Policy</a></li>
       </ul>
     </div>
   </div>
@@ -155,6 +163,30 @@
     <span>Prices are in USD; contact us for stock and lead time.</span>
   </div>
 </footer>
+
+<div id="cookie-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:100;background:#111820;color:#fff;padding:16px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.18)">
+  <p style="margin:0;flex:1;min-width:240px;font-size:14px;line-height:1.5">We use analytics cookies to understand site traffic and improve our store. You can accept or decline.</p>
+  <button id="cookie-accept" style="background:#25D366;color:#fff;border:0;border-radius:980px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer">Accept</button>
+  <button id="cookie-decline" style="background:transparent;color:#fff;border:1px solid #555;border-radius:980px;padding:10px 20px;font-size:14px;font-weight:500;cursor:pointer">Decline</button>
+</div>
+<script>
+(function(){
+  var bar = document.getElementById('cookie-bar');
+  function hide(){ bar.style.display = 'none'; document.body.classList.remove('cookie-open'); }
+  function set(choice){
+    try{ localStorage.setItem('ga_consent', choice); }catch(e){}
+    gtag('consent','update', choice==='granted'
+      ? {ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}
+      : {analytics_storage:'denied'});
+    hide();
+  }
+  var stored = null;
+  try{ stored = localStorage.getItem('ga_consent'); }catch(e){}
+  if(stored){ hide(); } else { document.body.classList.add('cookie-open'); }
+  document.getElementById('cookie-accept').addEventListener('click', function(){ set('granted'); });
+  document.getElementById('cookie-decline').addEventListener('click', function(){ set('denied'); });
+})();
+</script>
 
 </body>
 </html>
