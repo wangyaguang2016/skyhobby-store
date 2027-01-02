@@ -34,6 +34,39 @@
   gtag('js', new Date());
   gtag('config', 'G-9WLNR2FPD6', {send_page_view: true});
 </script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"SkyHobby",
+  "legalName":"Ge'ao Trading",
+  "url":"https://drone.geaoglobal.com/",
+  "email":"505316892@qq.com",
+  "telephone":"+8615732660330",
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"No. 6-A, Building 10, Desheng Road, Guangyang District",
+    "addressLocality":"Langfang",
+    "addressRegion":"Hebei",
+    "addressCountry":"China"
+  },
+  "description":"Wholesale FPV drones, brushless motors and RC servos for importers, distributors and retail brands, with samples, bulk pricing and OEM/ODM support."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What is your MOQ?","acceptedAnswer":{"@type":"Answer","text":"Bulk MOQ is 100 pcs. Samples are available before a bulk order; smaller trial quantities can be discussed on request."}},
+    {"@type":"Question","name":"Can I order a sample first?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sample orders are accepted. Sample price, sample fee and freight are confirmed per product before dispatch."}},
+    {"@type":"Question","name":"What payment methods do you accept?","acceptedAnswer":{"@type":"Answer","text":"We accept payment through XTransfer. Payment details are provided with the formal quotation."}},
+    {"@type":"Question","name":"How are orders shipped?","acceptedAnswer":{"@type":"Answer","text":"By express courier, air freight or sea freight. Incoterms, shipping method and lead time are confirmed per order based on quantity and destination."}},
+    {"@type":"Question","name":"Do you support OEM/ODM?","acceptedAnswer":{"@type":"Answer","text":"Yes. Private label, custom configuration and packaging support are available."}},
+    {"@type":"Question","name":"How do I request a quote?","acceptedAnswer":{"@type":"Answer","text":"Send the product model(s), quantity and destination by WhatsApp or email. We reply with stock, price, sample and lead-time options."}}
+  ]
+}
+</script>
 <style>
   :root{
     --bg:#f5f6f8; --card:#ffffff; --line:#e6e8ec; --text:#111820; --muted:#6b7280;
@@ -103,6 +136,7 @@
   .price{font-weight:700;font-size:16px}
   .price small{color:var(--muted);font-weight:500;font-size:12px}
   .card-cta{font-size:13.5px;font-weight:600;color:var(--accent)}
+  .card-link{display:flex;flex-direction:column;flex:1;color:inherit}
 
   /* Why / CTA */
   .why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:20px 0}
@@ -877,16 +911,18 @@ function waLink(name){
 
 function cardHTML(p){
   return `<article class="card" data-id="${p.id}">
-    <div class="card-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
-    <div class="card-body">
-      <span class="card-cat">${t(cats[p.cat].labelKey)}</span>
-      <h3>${p.name}</h3>
-      <div class="card-spec">${p.spec[0]}</div>
-      <div class="card-foot">
-        ${priceHtml(p)}
-        <span class="card-cta">${t("view")}</span>
+    <a class="card-link" href="products/${p.id}.html">
+      <div class="card-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+      <div class="card-body">
+        <span class="card-cat">${t(cats[p.cat].labelKey)}</span>
+        <h3>${p.name}</h3>
+        <div class="card-spec">${p.spec[0]}</div>
+        <div class="card-foot">
+          ${priceHtml(p)}
+          <span class="card-cta">${t("view")}</span>
+        </div>
       </div>
-    </div>
+    </a>
   </article>`;
 }
 
@@ -948,6 +984,7 @@ window.addEventListener("hashchange", ()=>{
 });
 
 document.body.addEventListener("click", e => {
+  if (e.target.closest(".card-link")) return;
   const card = e.target.closest(".card");
   if (card){
     const p = products.find(x => x.id === card.dataset.id);
