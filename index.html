@@ -211,8 +211,12 @@
   .modal-mask{position:fixed;inset:0;background:rgba(17,24,32,.55);display:none;place-items:center;z-index:100;padding:22px}
   .modal-mask.open{display:grid}
   .modal{background:#fff;border-radius:22px;max-width:880px;width:100%;max-height:88vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr}
-  .modal-img{background:#fff;display:grid;place-items:center;padding:26px;overflow:hidden}
-  .modal-img img{max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain}
+  .modal-img{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px;overflow:hidden}
+  .modal-img img.main{max-width:100%;max-height:60vh;width:auto;height:auto;object-fit:contain}
+  .modal-thumbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%}
+  .modal-thumbs img{width:58px;height:58px;object-fit:contain;border:2px solid var(--line);border-radius:10px;cursor:pointer;background:#fff;padding:2px}
+  .modal-thumbs img.active{border-color:var(--accent)}
+  .modal-thumbs img:hover{border-color:var(--accent-dark)}
   .modal-body{padding:28px 28px 28px 0;display:flex;flex-direction:column;gap:14px}
   .modal-body .inner{padding-right:28px;display:flex;flex-direction:column;gap:14px;overflow:auto}
   .modal-body h3{font-size:22px;line-height:1.3}
@@ -755,8 +759,15 @@ const products = [
     img:"assets/products/d-angel50.jpg",
     variants:[["PNP", 210.00], ["BNF ELRS 2.4G", 226.00], ["BNF ELRS 915M", 224.00]] },
   { id:"k-diy01", cat:"kit", sku:"DIY-KIT01", name:"Mini DIY Assembly Drone Kit",
-    spec:["Mini pocket quadcopter with prop guards","Screw-free DIY assembly, ready to fly after build","Altitude hold, headless mode, LED night lights","Aerial Edition: 0.3MP camera; No-Camera Edition available"],
+    spec:["Mini pocket quadcopter with prop guards — fits in your pocket, fly anytime",
+      "Screw-free, solder-free manual assembly; assemble on arrival, ready to fly",
+      "Barometric altitude hold — hovers at a fixed altitude for stable flight",
+      "Headless mode — follows the remote control; remote direction always forward, ideal for beginners",
+      "LED night navigation lights for night flying",
+      "Aeromodelling classroom kit for students; teacher-recommended, for youth training & competitions",
+      "Two editions: Aerial Edition with 0.3MP camera (shoot with your phone); No-Camera Edition available"],
     img:"assets/products/k-diy01.jpg",
+    imgs:["assets/products/k-diy01-1.jpg","assets/products/k-diy01-2.jpg","assets/products/k-diy01-3.jpg","assets/products/k-diy01-4.jpg","assets/products/k-diy01-5.jpg","assets/products/k-diy01-6.jpg","assets/products/k-diy01-7.jpg","assets/products/k-diy01-8.jpg","assets/products/k-diy01-9.jpg","assets/products/k-diy01-10.jpg","assets/products/k-diy01-11.jpg","assets/products/k-diy01-12.jpg"],
     contact:true,
     variants:[["Aerial Edition · 0.3MP Camera", null], ["No Camera Edition", null]] },
 
@@ -961,7 +972,10 @@ function openModal(p){
     `<div class="variant-row"><span>${v[0]}</span><span class="v-price">${v[1] == null ? t("contact") : fmt(v[1])}</span></div>`
   ).join("");
   modalBox.innerHTML = `
-    <div class="modal-img"><img src="${p.img}" alt="${p.name}"></div>
+    <div class="modal-img">
+      <img class="main" id="modalMainImg" src="${(p.imgs&&p.imgs[0])||p.img}" alt="${p.name}">
+      ${(p.imgs&&p.imgs.length>1)?`<div class="modal-thumbs">${p.imgs.map((im,i)=>`<img src="${im}" alt="${p.name} ${i+1}" data-i="${i}" class="${i===0?'active':''}">`).join("")}</div>`:""}
+    </div>
     <div class="modal-body"><div class="inner">
       <span class="card-cat">${t(cats[p.cat].labelKey)} · ${p.sku}</span>
       <h3>${p.name}</h3>
@@ -979,6 +993,16 @@ function openModal(p){
       gaEvent('start_inquiry', {product_id:p.id, product_name:p.name, product_category:t(cats[p.cat].labelKey), channel: a.href.startsWith('mailto:') ? 'email' : 'whatsapp'});
     });
   });
+  if(p.imgs){
+    const mainImg=document.getElementById('modalMainImg');
+    modalBox.querySelectorAll('.modal-thumbs img').forEach(t=>{
+      t.addEventListener('click', ()=>{
+        mainImg.src=p.imgs[+t.dataset.i];
+        modalBox.querySelectorAll('.modal-thumbs img').forEach(x=>x.classList.remove('active'));
+        t.classList.add('active');
+      });
+    });
+  }
   mask.classList.add("open");
   document.body.style.overflow = "hidden";
 }
