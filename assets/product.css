@@ -38,6 +38,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .pdp-cat .sku{color:#9aa1ab}
 h1{font-size:27px;line-height:1.25;letter-spacing:-.3px}
 .pdp-desc{color:var(--muted);font-size:14.5px}
+.pdp-overview{color:var(--muted);font-size:14.5px;line-height:1.6}
 .spec-list{list-style:none;display:grid;gap:8px}
 .spec-list li{position:relative;padding-left:18px;color:var(--text);font-size:14.5px}
 .spec-list li::before{content:"•";position:absolute;left:2px;color:var(--accent)}

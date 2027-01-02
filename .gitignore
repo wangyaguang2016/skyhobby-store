@@ -1,3 +1,5 @@
 # Local backups and scratch files (do not deploy)
 _bak_before_privacy.html
 assets/og-cover.local.jpg
+assets/*-grid.jpg
+assets/img-audit.csv

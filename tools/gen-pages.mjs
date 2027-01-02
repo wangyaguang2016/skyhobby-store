@@ -45,6 +45,15 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
 const absImg = (rel) => `${SITE}/${rel}`;
 const hasPrice = (p) => p.variants.some((v) => v[1] != null);
 const minPrice = (p) => Math.min(...p.variants.map((v) => v[1]).filter((v) => v != null));
+
+// Category-level natural overview. Only references facts already stated in the
+// specs or the store's standard wholesale policy; no unconfirmed claims.
+const OVERVIEW = {
+  drone: (p) => `${p.name} is an FPV drone supplied wholesale to importers, distributors and FPV brands. Review the frame size, receiver setup and flight parameters in the specifications below to pick the matching version. Samples and bulk orders are both welcome.`,
+  motor: (p) => `${p.name} is a brushless outrunner motor supplied for FPV builds, replacements and repairs. Compare the KV rating, shaft size and compatible prop range in the specifications before choosing a version. Bulk pricing and samples are available on request.`,
+  servo: (p) => `${p.name} is an RC servo supplied as a replacement or upgrade for RC and FPV projects. Check the torque, voltage range and rotation angle in the specifications below before selecting a version. Bulk orders and samples are available on request.`,
+  kit: (p) => `${p.name} is a DIY assembly kit aimed at beginners and hobbyists who want to build their own quadcopter. Review the available editions in the variant list below before ordering. Samples and bulk inquiries are welcome.`,
+};
 const today = new Date().toISOString().slice(0, 10);
 
 const fullDesc = (p) => `${p.name} (SKU ${p.sku}) — ${p.spec[0]}. ${CAT[p.cat].label} supplied wholesale by SkyHobby, with samples, bulk pricing and OEM/ODM support. Contact us for stock and lead time.`;
@@ -218,6 +227,7 @@ function page(p) {
       <ul class="spec-list">
         ${p.spec.map((s) => `<li>${esc(s)}</li>`).join("\n        ")}
       </ul>
+      <p class="pdp-overview">${esc(OVERVIEW[p.cat](p))}</p>
       <div class="variant-table">${variants}
       </div>
       ${priceBlock}
